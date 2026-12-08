@@ -1,0 +1,88 @@
+.page-item--split-feature {
+  display: grid;
+  gap: 3rem;
+
+  .split-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+
+    // alternate media/copy sides for rhythm
+    &:nth-child(even) {
+      .split-media {
+        order: 2;
+      }
+      .split-copy {
+        order: 1;
+      }
+    }
+  }
+
+  .split-media {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+  }
+
+  .split-img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .split-headline {
+    margin: 0 0 0.75rem;
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  .split-text {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  // CTA renders as a standard design-system button; only spacing +
+  // empty-collapse live here (rows without CTA copy disappear cleanly)
+  .split-cta {
+    margin-block-start: 1.25rem;
+    align-self: flex-start;
+    text-decoration: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .split-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  @media (max-width: 860px) {
+    .split-row {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+
+      &:nth-child(even) {
+        .split-media {
+          order: 0;
+        }
+        .split-copy {
+          order: 0;
+        }
+      }
+    }
+  }
+}
+
+// The rule above that hides a row's button with no words loses to the design
+// system's `main#app .btn`, which sets `display` with an id's weight: the empty
+// button was drawn, a small pill with nothing on it. Under main#app it holds.
+main#app .page-item--split-feature .split-cta:empty {
+  display: none;
+}

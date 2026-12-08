@@ -1,0 +1,122 @@
+# Application Shell — Bootstrap
+
+The [SpyneJS Application Shell](https://github.com/spynejs/application-shell) with
+[Bootstrap](https://getbootstrap.com) 5.3.9: Bootstrap's own CSS, compiled unmodified
+from its Sass, and Bootstrap's own markup. What Bootstrap's components do when they
+are pressed, focused or scrolled is done in SpyneJS, through channels. No Bootstrap
+JavaScript is in the app or its build, and no positioning library.
+
+Bootstrap is an open-source project of the Bootstrap Authors. This template is an
+independent implementation, and is not affiliated with, endorsed by or produced by
+the Bootstrap project. See [NOTICE.md](NOTICE.md).
+
+Use it as the starting point for an application that needs routing and a page
+structure from the outset, and is written in Bootstrap's classes.
+
+For the Shell in its own design, see
+[application-shell](https://github.com/spynejs/application-shell). For a minimal
+starting point, see
+[application-starter](https://github.com/spynejs/application-starter).
+
+## What is Bootstrap here
+
+- **The CSS.** `bootstrap` is a dev dependency pinned to exactly 5.3.9. Its Sass is
+  compiled as published; nothing in it is edited. To customize it, set Bootstrap's
+  own variables in `src/scss/00-bootstrap/_customize.scss`.
+- **The markup.** An example from Bootstrap's documentation is pasted into a page
+  item's template as it is written there, `data-bs-*` attributes included.
+- **The behavior.** Alert, button toggle, carousel, collapse and accordion,
+  dropdown, modal, navbar, offcanvas, popover, scrollspy, tabs, toast and tooltip.
+  Each is a set of views and traits listening to one channel, `CHANNEL_BOOTSTRAP`;
+  dropdowns, tooltips and popovers are placed by `CHANNEL_BOOTSTRAP_PLACEMENT`.
+  The components with no script in Bootstrap (badges, cards, forms and the rest)
+  are its CSS alone.
+- **Data attributes are values, not triggers.** A `data-bs-*` attribute rides the
+  payload of the press that carries it. The same values sent by any view, with no
+  attribute at all, do the same thing: `CHANNEL_BOOTSTRAP_MODAL_SHOW_REQUEST` with
+  `{ target: '#myModal' }` opens the modal. Every request and event is listed at
+  the top of `src/app/channels/channel-bootstrap.js`.
+
+Where a component stops short of Bootstrap's own script is listed in
+[AGENTS.md](AGENTS.md), under "Bootstrap".
+
+## Requirements
+
+Node.js 18 or newer.
+
+## Getting started
+
+```bash
+git clone https://github.com/spynejs/application-shell-bootstrap.git my-app
+cd my-app
+rm -rf .git && git init
+npm install
+npm start
+```
+
+`npm start` runs the webpack dev server with hot reload.
+
+## Scripts
+
+| Script | Description |
+| --- | --- |
+| `npm start` | Development server with hot reload; debug on, with the CMS and the console |
+| `npm run build` | Production build into `dist/`; debug off, no CMS and no console |
+| `npm run build:static` | The build to deploy: the production build, and one HTML file for each page |
+| `npm run build:static:full` | Optional: draws in a browser the pages the static build reports as incomplete |
+| `npm test` | Unit tests via Web Test Runner |
+| `npm run lint` | ESLint |
+| `npm run lint:fix` | ESLint with autofix |
+| `npm run format` | Prettier over `src/` |
+
+Under `npm start`, ctrl+alt+p turns the CMS and the console off for the browser tab, and the same keys turn them on again.
+
+## Structure
+
+```
+src/
+  app/
+    channels/      Channels — event flow and application state
+    components/    ViewStreams — nav, pages, page items, UI elements
+    traits/        SpyneTraits — reusable behaviour
+  scss/            Styles: Bootstrap's Sass, its variables, and the Shell's own
+  static/          Data, fonts, and images
+  index.js         Application entry: config, channel registration, root view
+```
+
+SpyneJS separates rendering (`ViewStream`), event flow (`Channel`), and
+behaviour (`SpyneTrait`). Components are organised by those roles rather than by
+feature.
+
+## Content
+
+Page content is read from `src/static/data/app.model.json` through a
+`ChannelFetch`. Editing that file changes the rendered pages without touching
+component code.
+
+## Deployment
+
+`npm run build:static` writes the site to deploy into `dist/`: the single-page
+application, and beside it one HTML file for each page with that page's own
+title, description and text, so that search engines, link previews and agents
+that do not run JavaScript read each page as its own. Set the site's address
+first, as `site.url` in `src/static/data/app.model.json`.
+
+A host must serve a page's own file where there is one, `index.html` for every
+other application route, and static assets directly. See
+[HOSTING.md](HOSTING.md) for the rule and for platform configuration.
+
+## Images
+
+The photographs in `src/static/imgs/` are placeholders from
+[Pexels](https://www.pexels.com), provided under the
+[Pexels License](https://www.pexels.com/license/). They are not covered by this
+project's MIT license. If you keep them, you are responsible for following the
+Pexels terms; if you replace them, remove the `photoCredit` entry from
+`src/static/data/app.model.json` to drop the footer credit. See
+[NOTICE.md](NOTICE.md) for details and photo credits.
+
+## License
+
+Source code: MIT — see [LICENSE](LICENSE). Photographs are excluded. Bootstrap's
+CSS is Bootstrap's, under its own MIT license. See [NOTICE.md](NOTICE.md).

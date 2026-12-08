@@ -1,0 +1,54 @@
+// 1. Bootstrap, compiled from its own Sass. It comes first: it is the base the
+//    Shell's own parts are drawn on.
+@use '00-bootstrap/bootstrap';
+@use '00-bootstrap/bridge';
+@use '00-bootstrap/shell';
+
+// 2. The Shell's own parts. Their colours are the Shell's words, which
+//    00-bootstrap/bridge gives Bootstrap's values.
+@use '03-components/ui/containers';
+
+@use '03-components/pages/pages.scss';
+@use '03-components/pages/page-404.scss';
+@use '03-components/ui/header.scss';
+@use '03-components/ui/menu-drawer.scss';
+@use '03-components/ui/menu-hamburger.scss';
+@use '03-components/ui/footer.scss';
+@use '03-components/ui/breadcrumbs.scss';
+@use '03-components/ui/_codeblock';
+
+@use '03-components/cards/cards';
+@use '03-components/cards/cards-grid';
+@use '03-components/core-components/sections/hero';
+
+@use '03-components/ui/containers' as *;
+
+// The Shell's design system is not injected: Bootstrap is this project's
+// design system. Its tokens are still loaded by the parts that read them
+// (spacing, z-index), as custom properties under their own names.
+
+// temp csm mode fix
+body.spyne-plugin-cms-mode {
+  header#site-header {
+    width: 50vw;
+  }
+}
+
+main#app {
+  --logo-color: var(--bs-emphasis-color);
+
+  @include containers.header-container();
+  @include containers.main-container();
+  @include containers.form-container();
+  @include containers.footer-container();
+}
+
+// ---------------------------------------------
+// Main app container
+// ---------------------------------------------
+#app {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 100%;
+}

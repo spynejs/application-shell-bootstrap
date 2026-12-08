@@ -1,0 +1,75 @@
+.page-item--post-list {
+  max-inline-size: 720px;
+  margin: 0 auto;
+
+  .post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  // A row keeps the steps the other titled lists keep: --spacing-3 (12px) above
+  // and below its words and a rule under it, so two posts are 24px apart, the same
+  // as the title is over the list.
+  //
+  // The date's column is one fixed width. It used to be as wide as each row's own
+  // date, so a longer date pushed its title to the right of the one above.
+  .post-row {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1.25rem;
+    padding-block: var(--spacing-3);
+    border-block-end: 1px solid #8882;
+  }
+
+  .post-date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    white-space: nowrap;
+  }
+
+  .post-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .post-link {
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+      color: var(--brand);
+    }
+  }
+
+  .post-excerpt {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 560px) {
+    .post-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+}
+
+/* House gotcha: main#app h2 typography (ID specificity) overrides a class-level
+   margin — the title asked for 2rem under it and got the h2's 12px, so it sat on
+   its own content. The space between a heading and what it heads is the same in
+   every page item that is a titled list: --spacing-6 (24px), the space
+   Material's own components keep between a headline and its content. */
+main#app .page-item--post-list .post-list-title {
+  margin-block-end: var(--spacing-6);
+}
+
+// The same gotcha, for the excerpt: main#app p gave it 16px under it, inside the
+// row, on top of the row's own space.
+main#app .page-item--post-list .post-excerpt {
+  margin: 0;
+}

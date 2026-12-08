@@ -1,0 +1,13 @@
+// The one place this project sets Bootstrap's own variables.
+//
+// Bootstrap's Sass is compiled as it is published: nothing in
+// node_modules/bootstrap is edited. To change a colour, a radius, a font or a
+// breakpoint, set Bootstrap's variable here, before Bootstrap reads it. Every
+// variable Bootstrap offers is in node_modules/bootstrap/scss/_variables.scss,
+// each with `!default`, which is what lets a value set here win.
+//
+//   $primary: #6f42c1;
+//   $border-radius: 0.25rem;
+//   $font-family-sans-serif: 'Inter', system-ui, sans-serif;
+//
+// It is empty: the project ships Bootstrap's defaults.

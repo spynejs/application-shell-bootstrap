@@ -1,0 +1,16 @@
+// The page's own frame: header, then the app, then the footer, the footer at
+// the foot of the window when the page is short. Bootstrap's reboot leaves the
+// body a plain block; these three rules are all the Shell adds to it.
+// The body is at least the window's height and grows with the page: the page
+// scrolls in the window, which is what Bootstrap's modal and its scroll lock
+// take for granted.
+body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvb;
+  min-inline-size: 320px;
+}
+
+main {
+  flex: 1 0 auto;
+}

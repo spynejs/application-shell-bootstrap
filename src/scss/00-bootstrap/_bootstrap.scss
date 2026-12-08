@@ -1,0 +1,8 @@
+// Bootstrap 5.3.9, from its own Sass source, whole and unmodified.
+//
+// Bootstrap is written with Sass's `@import`, so it is brought in with
+// `@import`: its variables are global, and the ones set in `customize` are the
+// only way this project changes them. No Bootstrap JavaScript is used anywhere;
+// every behaviour is a SpyneJS channel, view and trait (src/app/**/bootstrap*).
+@import 'customize';
+@import 'bootstrap/scss/bootstrap';

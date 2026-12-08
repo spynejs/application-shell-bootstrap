@@ -1,0 +1,30 @@
+# A SpyneJS application on Apache. See HOSTING.md for the rule this follows.
+
+# A page's address has no closing slash (/about), and its own file is
+# about/index.html. Apache would redirect /about to /about/; this stops it.
+DirectorySlash Off
+
+<ifModule mod_rewrite.c>
+    RewriteEngine On
+
+    # http to https, behind a proxy that says which it was
+    RewriteCond %{HTTP:X-Forwarded-Proto} ^http$
+    RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # A page's own file, where the static build (npm run build:static) wrote
+    # one: /about is answered with about/index.html.
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_FILENAME}/index.html -f
+    RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+    # Every other application route: the application itself.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !index
+    RewriteRule (.*) index.html [L,QSA]
+</ifModule>
+
+
+<IfModule mod_headers.c>
+   Header add Access-Control-Allow-Origin: *
+</IfModule>

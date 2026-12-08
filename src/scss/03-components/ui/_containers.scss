@@ -1,0 +1,85 @@
+@use '../../00-spynejs-design-system/core/globals' as *; // bring in radius, colors, etc.
+
+// The Shell's own `.container` is not here: Bootstrap's `.container` is the
+// project's, and two rules by one name would fight.
+
+// Main container
+@mixin main-container($prefix: '', $addPrefixToCssVars: false) {
+  $prefixVar: if(
+    $addPrefixToCssVars and $prefix != '' and $prefix != null,
+    '#{$prefix}',
+    ''
+  );
+
+  main#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--#{$prefixVar}background);
+    color: var(--#{$prefixVar}text-primary);
+  }
+}
+
+// Header container
+@mixin header-container($prefix: '', $addPrefixToCssVars: false) {
+  $prefixVar: if(
+    $addPrefixToCssVars and $prefix != '' and $prefix != null,
+    '#{$prefix}',
+    ''
+  );
+
+  header#site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--#{$prefixVar}spacing-4);
+    padding-inline: 0;
+    background-color: var(--#{$prefixVar}bg-base);
+    border-bottom: 1px solid var(--#{$prefixVar}border);
+  }
+}
+
+// Footer container
+@mixin footer-container($prefix: '', $addPrefixToCssVars: false) {
+  $prefixVar: if(
+    $addPrefixToCssVars and $prefix != '' and $prefix != null,
+    '#{$prefix}',
+    ''
+  );
+
+  footer#site-footer {
+    margin-top: auto; // pushes footer to bottom
+    padding-block: var(--#{$prefixVar}spacing-4);
+    padding-inline: 0;
+    background-color: var(--#{$prefixVar}surface);
+    border-top: 1px solid var(--#{$prefixVar}border);
+    color: var(--#{$prefixVar}text-secondary);
+    font-size: var(--#{$prefixVar}font-size-sm);
+    z-index: var(--#{$prefixVar}z-index-50);
+    text-align: center;
+  }
+}
+
+// Form container
+@mixin form-container($prefix: '', $addPrefixToCssVars: false) {
+  $prefixVar: if(
+    $addPrefixToCssVars and $prefix != '' and $prefix != null,
+    '#{$prefix}',
+    ''
+  );
+
+  .form-container {
+    max-width: 40rem; // ~640px
+    margin: 0 auto;
+    padding: var(--#{$prefixVar}spacing-6);
+    background-color: var(--#{$prefixVar}paper);
+    border: 1px solid var(--#{$prefixVar}border);
+    border-radius: var(--#{$prefixVar}radius-md);
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--#{$prefixVar}spacing-4);
+    }
+  }
+}

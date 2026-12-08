@@ -1,0 +1,61 @@
+// The Shell's own parts (header, drawer, footer, breadcrumbs, page items) name
+// their colours by the Shell's words: --paper, --border, --text-muted. This file
+// gives each of those words Bootstrap's value, so the Shell's parts take
+// Bootstrap's look and follow its colour modes with no rule of their own.
+//
+// They are set where Bootstrap sets its own (`:root` and any element with
+// `data-bs-theme`), so a value read here is the one that element has.
+:root,
+[data-bs-theme] {
+  // Environment and backgrounds
+  --bg-base: var(--bs-body-bg);
+  --background: var(--bs-body-bg);
+  --bg: var(--bs-tertiary-bg);
+  --surface: var(--bs-tertiary-bg);
+  --paper: var(--bs-body-bg);
+  --border: var(--bs-border-color);
+  --rule: var(--bs-border-color);
+
+  // Brand
+  --brand: var(--bs-primary);
+  --brand-contrast: #fff;
+
+  // Text
+  --text-primary: var(--bs-body-color);
+  --text-secondary: var(--bs-secondary-color);
+  --text-muted: var(--bs-secondary-color);
+  --text-inverse: var(--bs-body-bg);
+  --text-link: var(--bs-link-color);
+  --text-visited: var(--bs-link-hover-color);
+  --link-selected: var(--bs-emphasis-color);
+  --text-link-selected: var(--bs-emphasis-color);
+  --nav-link: var(--bs-secondary-color);
+
+  // Status
+  --success: var(--bs-success);
+  --on-success: #fff;
+  --info: var(--bs-info);
+  --error: var(--bs-danger);
+  --warn: var(--bs-warning);
+  --danger: var(--bs-danger);
+  --on-danger: #fff;
+
+  // Shape
+  --radius-sm: var(--bs-border-radius-sm);
+  --radius-md: var(--bs-border-radius);
+  --radius-lg: var(--bs-border-radius-lg);
+
+  // Type
+  --text-heading: var(--bs-heading-color, var(--bs-emphasis-color));
+  --text: var(--bs-body-color);
+  --text-1: var(--bs-body-color);
+  --text-2: var(--bs-secondary-color);
+  --link: var(--bs-link-color);
+  --brand-hover: var(--bs-link-hover-color);
+  --font-sans: var(--bs-body-font-family);
+  --font-size-sm: 0.875rem;
+  --font-size-base: var(--bs-body-font-size);
+  --font-weight-normal: var(--bs-body-font-weight);
+  --font-weight-semibold: 600;
+  --line-height-normal: var(--bs-body-line-height);
+}
