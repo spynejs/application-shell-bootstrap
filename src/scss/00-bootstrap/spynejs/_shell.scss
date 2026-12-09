@@ -1,3 +1,5 @@
+@use '../../00-spynejs-design-system/elements/icons' as icons;
+
 // The page's own frame: header, then the app, then the footer, the footer at
 // the foot of the window when the page is short. Bootstrap's reboot leaves the
 // body a plain block; these three rules are all the Shell adds to it.
@@ -14,3 +16,9 @@ body {
 main {
   flex: 1 0 auto;
 }
+
+// An icon of the Shell's set (the icon grid's, a navigation link's): an SVG
+// with the class `icon`, drawn for 24px. The Shell's design system sizes it;
+// that design system is not injected here, so its one rule for an icon is
+// taken by itself. Without it an icon is as wide as what it is in.
+@include icons.icon-styles();
