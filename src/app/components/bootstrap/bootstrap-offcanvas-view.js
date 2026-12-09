@@ -66,5 +66,7 @@ export class BootstrapOffcanvasView extends ViewStream {
     return this.bsOffcanvas$BroadcastEvents();
   }
 
-  onRendered() {}
+  onRendered() {
+    this.bsOffcanvas$Prepare();
+  }
 }

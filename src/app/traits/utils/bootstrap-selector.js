@@ -33,6 +33,18 @@ export const idNamedBy = (selector) => {
   }
 };
 
+// The id of the dropdown a selector names: the dropdown itself, or its toggle
+// or its menu, which carry the dropdown's id (bsDropdown$Prepare).
+export const dropdownIdNamedBy = (selector) => {
+  try {
+    const el = document.querySelector(selector);
+
+    return el?.dataset.dropdownId ?? el?.id ?? '';
+  } catch {
+    return '';
+  }
+};
+
 // An offcanvas, or one that is an offcanvas only below a breakpoint.
 export const OFFCANVAS =
   '.offcanvas, .offcanvas-sm, .offcanvas-md, .offcanvas-lg, .offcanvas-xl, .offcanvas-xxl';

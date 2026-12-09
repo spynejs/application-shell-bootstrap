@@ -23,8 +23,7 @@ export class ChannelBootstrapCollapseTraits extends SpyneTrait {
 
   // The trigger names what it opens and closes: one element or several.
   static channelBootstrapCollapse$OnToggleClick(e) {
-    const href = e.srcElement.el.getAttribute('href');
-    const target = targetSelectorFrom({ ...e.payload, href });
+    const target = targetSelectorFrom(e.payload);
 
     this.channelBootstrapCollapse$Call(target, 'toggle');
   }

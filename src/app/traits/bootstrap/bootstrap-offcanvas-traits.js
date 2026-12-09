@@ -13,6 +13,17 @@ export class BootstrapOffcanvasTraits extends SpyneTrait {
     super(context, traitPrefix);
   }
 
+  // What dismisses an offcanvas from inside it is told whose it is. The
+  // payload of a press is the pressed element's dataset, so the offcanvas's id
+  // goes with it.
+  static bsOffcanvas$Prepare(props = this.props) {
+    const { el } = props;
+
+    el.querySelectorAll('[data-bs-dismiss="offcanvas"]').forEach((control) => {
+      control.dataset.offcanvasId = el.id;
+    });
+  }
+
   static bsOffcanvas$IsNamedBy(el, selector) {
     return isNamedBy(el, selector);
   }

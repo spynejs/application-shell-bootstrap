@@ -73,13 +73,17 @@ An element that a tooltip, a popover, a carousel or a scrollspy belongs to needs
 
 What Bootstrap's script announces as an event (`show.bs.modal`, `hidden.bs.collapse`) is an action on the channel (`CHANNEL_BOOTSTRAP_MODAL_SHOW_EVENT`, `CHANNEL_BOOTSTRAP_COLLAPSE_HIDDEN_EVENT`). A view hears one by listing `CHANNEL_BOOTSTRAP` in `props.channels` and the action in `addActionListeners`. Every request and event, with its payload, is listed at the top of `src/app/channels/channel-bootstrap.js`.
 
+A channel trait reads the payload and nothing else. The payload of a press is the pressed element's dataset, so what the element alone knows (a link's `href`, the modal a dismiss button is in, the dropdown a toggle belongs to) is written onto its dataset by the view that owns it, in that view's `…$Prepare` trait method, and arrives as `href`, `modalId`, `offcanvasId` or `dropdownId`.
+
 The channel's side of each component is in `src/app/traits/channel/channel-bootstrap-*-traits.js`; its views are in `src/app/components/bootstrap/`, with their traits in `src/app/traits/bootstrap/`. Where a dropdown's menu or a tip goes is worked out in `src/app/traits/utils/bootstrap-placement.js`, behind `CHANNEL_BOOTSTRAP_PLACEMENT`.
 
 Everything else in Bootstrap's documentation (badges, breadcrumbs, cards, forms, list groups, pagination, placeholders, progress, spinners, the grid and the utilities) is its CSS alone and needs nothing here.
 
 ### Styling
 
-Customize Bootstrap through its own Sass variables, in `src/scss/00-bootstrap/_customize.scss`, the one file for it. The Shell's own chrome (header, menu drawer, footer, breadcrumbs, cards) is given Bootstrap's values in `src/scss/00-bootstrap/_bridge.scss`. The Shell's page-item container is the class `shell-page-item`; `page-item` is Bootstrap's pagination class.
+Customize Bootstrap the way its documentation says to, in `src/scss/00-bootstrap/customize/`: `_variables.scss` for its variables and `$enable-*` options, `_maps.scss` for its maps (`$theme-colors`, `$spacers`), `_utilities.scss` for its utilities API. `src/scss/00-bootstrap/_bootstrap.scss` is Bootstrap's own entry written out in its documented order, with those three files at the places that order leaves for them; a part of Bootstrap that is not used can be commented out there. Never edit `node_modules/bootstrap`.
+
+What SpyneJS's Shell needs of Bootstrap is in `src/scss/00-bootstrap/spynejs/`: `_bridge.scss` gives the Shell's own chrome (header, menu drawer, footer, breadcrumbs, cards) Bootstrap's values through CSS variables, so it follows a customization and the colour modes by itself; `_shell.scss` is the page's frame. The Shell's page-item container is the class `shell-page-item`; `page-item` is Bootstrap's pagination class.
 
 ### Where it stops short of Bootstrap's script
 

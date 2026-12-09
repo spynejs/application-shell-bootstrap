@@ -3,28 +3,20 @@ import {
   conformDropdownOptions,
   pressClosesDropdown,
 } from 'traits/utils/bootstrap-options.js';
-import { isEnabled } from 'traits/utils/bootstrap-selector.js';
+import {
+  dropdownIdNamedBy,
+  isEnabled,
+} from 'traits/utils/bootstrap-selector.js';
 
 const UI_CLICK = 'CHANNEL_UI_CLICK_EVENT';
 const UI_KEYDOWN = 'CHANNEL_UI_KEYDOWN_EVENT';
 const STEPS = { ArrowDown: 1, ArrowUp: -1 };
 
 // A dropdown is the element that holds its toggle and its menu, and is known
-// by that element's id (bsRegion$AdoptComponents gives it one).
-const dropdownIdOf = (el) => el?.parentElement?.id ?? '';
-
-// The dropdown a selector names: the dropdown itself, or its toggle.
-const dropdownIdFromSelector = (selector) => {
-  try {
-    const el = document.querySelector(selector);
-
-    return el?.matches('[data-bs-toggle="dropdown"]')
-      ? dropdownIdOf(el)
-      : (el?.id ?? '');
-  } catch {
-    return '';
-  }
-};
+// by that element's id (bsRegion$AdoptComponents gives it one). Its view
+// writes that id on the toggle and the menu (bsDropdown$Prepare), so a press
+// or a key on either says whose it is.
+const dropdownIdOf = ({ dropdownId = '' }) => dropdownId;
 
 export class ChannelBootstrapDropdownTraits extends SpyneTrait {
   constructor(context) {
@@ -60,7 +52,7 @@ export class ChannelBootstrapDropdownTraits extends SpyneTrait {
   }
 
   static channelBootstrapDropdown$OnToggleClick(e) {
-    const dropdownId = dropdownIdOf(e.srcElement.el);
+    const dropdownId = dropdownIdOf(e.payload);
 
     if (this.props.dropdowns[dropdownId] !== undefined) {
       this.channelBootstrapDropdown$Hide(dropdownId);
@@ -76,7 +68,7 @@ export class ChannelBootstrapDropdownTraits extends SpyneTrait {
    */
   static channelBootstrapDropdown$OnKey(e) {
     const { key, target } = e.event;
-    const dropdownId = dropdownIdOf(e.srcElement.el);
+    const dropdownId = dropdownIdOf(e.payload);
     const isOpen = this.props.dropdowns[dropdownId] !== undefined;
     const inField = /input|textarea/i.test(target?.tagName ?? '');
 
@@ -114,13 +106,13 @@ export class ChannelBootstrapDropdownTraits extends SpyneTrait {
   static channelBootstrapDropdown$OnShowRequest(e) {
     const { target = '', ...options } = e.payload;
 
-    this.channelBootstrapDropdown$Show(dropdownIdFromSelector(target), options);
+    this.channelBootstrapDropdown$Show(dropdownIdNamedBy(target), options);
   }
 
   static channelBootstrapDropdown$OnHideRequest(e) {
     const { target = '' } = e.payload;
 
-    this.channelBootstrapDropdown$Hide(dropdownIdFromSelector(target));
+    this.channelBootstrapDropdown$Hide(dropdownIdNamedBy(target));
   }
 
   /**

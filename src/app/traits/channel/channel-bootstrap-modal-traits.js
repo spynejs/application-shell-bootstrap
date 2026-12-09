@@ -56,8 +56,7 @@ export class ChannelBootstrapModalTraits extends SpyneTrait {
   // ---------------------------------------------
 
   static channelBootstrapModal$OnToggleClick(e) {
-    const href = e.srcElement.el.getAttribute('href');
-    const target = targetSelectorFrom({ ...e.payload, href });
+    const target = targetSelectorFrom(e.payload);
 
     this.channelBootstrapModal$Call(
       { target, toggle: true, trigger: { ...e.payload } },
@@ -216,9 +215,7 @@ export class ChannelBootstrapModalTraits extends SpyneTrait {
   static channelBootstrapModal$OnDismissClick(e) {
     const selector = targetSelectorFrom(e.payload);
     const modalId =
-      selector !== ''
-        ? idNamedBy(selector)
-        : (e.srcElement.el.closest('.modal')?.id ?? '');
+      selector !== '' ? idNamedBy(selector) : (e.payload.modalId ?? '');
 
     this.channelBootstrapModal$Hide(modalId);
   }

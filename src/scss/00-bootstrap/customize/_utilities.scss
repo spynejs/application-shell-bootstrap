@@ -1,0 +1,14 @@
+// Bootstrap's utilities, changed through its utilities API: after the
+// `$utilities` map is built, and before the classes are written from it.
+//
+//   // Add a utility.
+//   $utilities: map-merge($utilities, (
+//     'cursor': (property: cursor, class: cursor, values: auto pointer grab),
+//   ));
+//
+//   // Make an existing one responsive.
+//   $utilities: map-merge($utilities, (
+//     'border': map-merge(map-get($utilities, 'border'), (responsive: true)),
+//   ));
+//
+// It is empty: the project ships Bootstrap's utilities.

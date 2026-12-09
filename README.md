@@ -22,7 +22,8 @@ starting point, see
 
 - **The CSS.** `bootstrap` is a dev dependency pinned to exactly 5.3.9. Its Sass is
   compiled as published; nothing in it is edited. To customize it, set Bootstrap's
-  own variables in `src/scss/00-bootstrap/_customize.scss`.
+  own variables, maps and utilities in `src/scss/00-bootstrap/customize/`, which
+  are read at the places Bootstrap's documentation gives for them.
 - **The markup.** An example from Bootstrap's documentation is pasted into a page
   item's template as it is written there, `data-bs-*` attributes included.
 - **The behavior.** Alert, button toggle, carousel, collapse and accordion,

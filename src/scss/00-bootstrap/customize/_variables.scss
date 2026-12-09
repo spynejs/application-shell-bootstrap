@@ -1,0 +1,14 @@
+// Bootstrap's variables, set before Bootstrap reads them.
+//
+// Every variable Bootstrap offers is in node_modules/bootstrap/scss/
+// _variables.scss (and _variables-dark.scss for the dark mode's), each with
+// `!default`, which is what lets a value set here win. Bootstrap's functions
+// are already loaded, so a value may be worked out with them.
+//
+//   $primary: #6f42c1;
+//   $border-radius: 0.25rem;
+//   $font-family-sans-serif: 'Inter', system-ui, sans-serif;
+//   $enable-shadows: true;
+//   $link-hover-color: shade-color($primary, 30%);
+//
+// It is empty: the project ships Bootstrap's defaults.

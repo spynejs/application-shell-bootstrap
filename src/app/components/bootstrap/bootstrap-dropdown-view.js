@@ -80,5 +80,7 @@ export class BootstrapDropdownView extends ViewStream {
     ];
   }
 
-  onRendered() {}
+  onRendered() {
+    this.bsDropdown$Prepare();
+  }
 }

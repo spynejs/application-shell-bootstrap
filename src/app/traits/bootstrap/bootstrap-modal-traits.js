@@ -8,6 +8,16 @@ export class BootstrapModalTraits extends SpyneTrait {
     super(context, traitPrefix);
   }
 
+  // What dismisses a modal from inside it is told whose it is. The payload of
+  // a press is the pressed element's dataset, so the modal's id goes with it.
+  static bsModal$Prepare(props = this.props) {
+    const { el } = props;
+
+    el.querySelectorAll('[data-bs-dismiss="modal"]').forEach((control) => {
+      control.dataset.modalId = el.id;
+    });
+  }
+
   // Whether a selector names this element. A selector the browser cannot read
   // names nothing.
   static bsModal$IsNamedBy(el, selector) {

@@ -171,6 +171,11 @@ export class BootstrapRegionTraits extends SpyneTrait {
    *
    * Neither is a link to `#`. In this app an address is a route, and `#` would
    * be read as a move to another page.
+   *
+   * A link may name what it toggles by its `href` (Bootstrap reads that where
+   * there is no `data-bs-target`). The payload of a press is the pressed
+   * element's dataset, so the `href` is put there, as `href`: the channel is
+   * told what the link names, and does not go to the element to ask.
    */
   static bsRegion$PrepareLinks(props = this.props) {
     props.el
@@ -179,6 +184,7 @@ export class BootstrapRegionTraits extends SpyneTrait {
       )
       .forEach((link) => {
         link.dataset.eventPreventDefault = 'true';
+        link.dataset.href = link.getAttribute('href') ?? '';
       });
   }
 

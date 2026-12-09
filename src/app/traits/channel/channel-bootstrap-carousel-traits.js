@@ -100,10 +100,8 @@ export class ChannelBootstrapCarouselTraits extends SpyneTrait {
 
   // The carousel is the one the indicator names, by `data-bs-target` or `href`.
   static channelBootstrapCarousel$OnIndicatorPress(e) {
-    const href = e.srcElement.el.getAttribute('href');
-
     this.channelBootstrapCarousel$Call({
-      target: targetSelectorFrom({ ...e.payload, href }),
+      target: targetSelectorFrom(e.payload),
       want: 'to',
       index: e.payload.bsSlideTo,
       interacted: true,
@@ -117,10 +115,8 @@ export class ChannelBootstrapCarouselTraits extends SpyneTrait {
       return;
     }
 
-    const href = e.srcElement.el.getAttribute('href');
-
     this.channelBootstrapCarousel$Call({
-      target: targetSelectorFrom({ ...e.payload, href }),
+      target: targetSelectorFrom(e.payload),
       want: e.payload.bsSlide === 'next' ? 'next' : 'prev',
       interacted: true,
     });
@@ -231,17 +227,17 @@ export class ChannelBootstrapCarouselTraits extends SpyneTrait {
     });
   }
 
-  // A carousel that is swiped carries Bootstrap's `pointer-event` class: its
-  // view gives it that where `data-bs-touch` is on and the screen is touched.
-  static channelBootstrapCarousel$IsSwiped(el) {
-    return el.classList.contains('pointer-event');
+  // A carousel that is swiped says so in its dataset (`swipes`): its view
+  // writes that where `data-bs-touch` is on and the screen is touched.
+  static channelBootstrapCarousel$IsSwiped({ swipes }) {
+    return swipes === 'true';
   }
 
   // A finger or a pen went down: where, is kept until it comes up.
   static channelBootstrapCarousel$OnTouchStart(e) {
     const { el } = e.srcElement;
 
-    if (this.channelBootstrapCarousel$IsSwiped(el) && isTouch(e.event)) {
+    if (this.channelBootstrapCarousel$IsSwiped(e.payload) && isTouch(e.event)) {
       this.props.carouselSwipes[el.id] = e.event.clientX;
     }
   }
@@ -256,7 +252,7 @@ export class ChannelBootstrapCarouselTraits extends SpyneTrait {
     const { carouselSwipes } = this.props;
     const target = selectorOf(el);
 
-    if (this.channelBootstrapCarousel$IsSwiped(el) === false) {
+    if (this.channelBootstrapCarousel$IsSwiped(e.payload) === false) {
       return;
     }
 

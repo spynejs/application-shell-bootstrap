@@ -57,6 +57,19 @@ export class ChannelBootstrapToastTraits extends SpyneTrait {
     });
   }
 
+  /**
+   * Going to another page: the toasts of the page that left are let go. A page
+   * that asks for a toast as it arrives asks in the same moment, before this
+   * runs, and that toast is the new page's: it is kept.
+   */
+  static channelBootstrapToast$LetGo() {
+    const { toasts } = this.props;
+
+    this.props.toasts = Object.fromEntries(
+      Object.entries(toasts).filter(([, toast]) => toast.justAsked === true),
+    );
+  }
+
   // A view asked. Bootstrap has no attribute that shows a toast: it is always
   // asked for. The options are optional and win over the toast's attributes.
   static channelBootstrapToast$OnShowRequest(e) {
@@ -76,13 +89,19 @@ export class ChannelBootstrapToastTraits extends SpyneTrait {
     const options = conformToastOptions(given);
     const seq = this.props.toasts[toastId]?.seq ?? 0;
 
-    this.props.toasts[toastId] = {
+    const toast = {
       ...options,
       fadeMs,
       seq,
       hover: false,
       focus: false,
+      justAsked: true,
     };
+
+    this.props.toasts[toastId] = toast;
+    timer(0).subscribe(() => {
+      toast.justAsked = false;
+    });
 
     this.sendChannelPayload(EVENT('SHOW'), { toastId, ...options });
     this.channelBootstrapToast$After(toastId, fadeMs, () => {

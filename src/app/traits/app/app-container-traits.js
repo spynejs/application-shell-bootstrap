@@ -16,7 +16,7 @@ export class AppContainerTraits extends SpyneTrait {
   static app$SetTheme(theme = 'dark', props = this.props) {
     props.el.dataset.theme = theme;
     // Bootstrap's colour modes are read from the document's root: its own
-    // variables, and through them the Shell's (scss/00-bootstrap/_bridge.scss).
+    // variables, and through them the Shell's (scss/00-bootstrap/spynejs/_bridge.scss).
     document.documentElement.dataset.bsTheme = theme;
   }
 

@@ -63,5 +63,7 @@ export class BootstrapModalView extends ViewStream {
     ];
   }
 
-  onRendered() {}
+  onRendered() {
+    this.bsModal$Prepare();
+  }
 }

@@ -73,8 +73,7 @@ export class ChannelBootstrapOffcanvasTraits extends SpyneTrait {
   // ---------------------------------------------
 
   static channelBootstrapOffcanvas$OnToggleClick(e) {
-    const href = e.srcElement.el.getAttribute('href');
-    const target = targetSelectorFrom({ ...e.payload, href });
+    const target = targetSelectorFrom(e.payload);
 
     this.channelBootstrapOffcanvas$Call(
       { target, toggle: true, trigger: { ...e.payload } },
@@ -211,9 +210,7 @@ export class ChannelBootstrapOffcanvasTraits extends SpyneTrait {
   static channelBootstrapOffcanvas$OnDismissClick(e) {
     const selector = targetSelectorFrom(e.payload);
     const offcanvasId =
-      selector !== ''
-        ? idNamedBy(selector)
-        : (e.srcElement.el.closest(OFFCANVAS)?.id ?? '');
+      selector !== '' ? idNamedBy(selector) : (e.payload.offcanvasId ?? '');
 
     this.channelBootstrapOffcanvas$Hide(offcanvasId);
   }

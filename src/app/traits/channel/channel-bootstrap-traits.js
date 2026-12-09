@@ -38,7 +38,7 @@ export class ChannelBootstrapTraits extends SpyneTrait {
     this.props.modalOpeners = {};
     this.props.dropdowns = {};
     this.props.collapsing = {};
-    this.props.toasts = {};
+    this.channelBootstrapToast$LetGo();
     this.props.offcanvases = {};
     this.props.offcanvasOpeners = {};
     this.props.tipTriggers = {};

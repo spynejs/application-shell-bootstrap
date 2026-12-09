@@ -1,0 +1,12 @@
+// Bootstrap's maps, changed after its variables are set and before the maps
+// built from them are.
+//
+// A map is a list Bootstrap loops over to write classes: $theme-colors gives
+// `.btn-primary`, `.alert-primary`, `.text-bg-primary` and the rest. Add to a
+// map, or take from it, here.
+//
+//   $theme-colors: map-merge($theme-colors, ('brand': #712cf9));
+//   $theme-colors: map-remove($theme-colors, 'info', 'light');
+//   $spacers: map-merge($spacers, (6: $spacer * 4.5));
+//
+// It is empty: the project ships Bootstrap's maps.

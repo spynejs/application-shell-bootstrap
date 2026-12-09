@@ -1,8 +1,82 @@
-// Bootstrap 5.3.9, from its own Sass source, whole and unmodified.
+// Bootstrap 5.3.9, from its own Sass source, unmodified.
+//
+// This is Bootstrap's own entry (node_modules/bootstrap/scss/bootstrap.scss)
+// written out, in the order its documentation gives for a project that
+// customizes it, with this project's three files at the three places that
+// order leaves for them:
+//
+//   customize/variables   before Bootstrap's variables
+//   customize/maps        before Bootstrap's maps
+//   customize/utilities   before the utility classes are written
+//
+// Nothing in node_modules/bootstrap is edited. A part of Bootstrap the project
+// does not use can be left out by commenting its line out below; the parts
+// are independent but for what each one's own file says it needs.
 //
 // Bootstrap is written with Sass's `@import`, so it is brought in with
-// `@import`: its variables are global, and the ones set in `customize` are the
-// only way this project changes them. No Bootstrap JavaScript is used anywhere;
-// every behaviour is a SpyneJS channel, view and trait (src/app/**/bootstrap*).
-@import 'customize';
-@import 'bootstrap/scss/bootstrap';
+// `@import`: its variables are global. No Bootstrap JavaScript is used
+// anywhere; every behaviour is a SpyneJS channel, view and trait
+// (src/app/**/bootstrap*).
+@import 'bootstrap/scss/mixins/banner';
+@include bsBanner('');
+
+// 1. Functions, so that the overrides may use them.
+@import 'bootstrap/scss/functions';
+
+// 2. This project's variables.
+@import 'customize/variables';
+
+// 3. Bootstrap's variables: each takes its default only where step 2 left it
+//    unset.
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+
+// 4. This project's maps.
+@import 'customize/maps';
+
+// 5. Bootstrap's maps, mixins and utilities map.
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+// 6. This project's utilities.
+@import 'customize/utilities';
+
+// 7. Layout and components.
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/tables';
+@import 'bootstrap/scss/forms';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/dropdown';
+@import 'bootstrap/scss/button-group';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/card';
+@import 'bootstrap/scss/accordion';
+@import 'bootstrap/scss/breadcrumb';
+@import 'bootstrap/scss/pagination';
+@import 'bootstrap/scss/badge';
+@import 'bootstrap/scss/alert';
+@import 'bootstrap/scss/progress';
+@import 'bootstrap/scss/list-group';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/toasts';
+@import 'bootstrap/scss/modal';
+@import 'bootstrap/scss/tooltip';
+@import 'bootstrap/scss/popover';
+@import 'bootstrap/scss/carousel';
+@import 'bootstrap/scss/spinners';
+@import 'bootstrap/scss/offcanvas';
+@import 'bootstrap/scss/placeholders';
+
+// 8. Helpers.
+@import 'bootstrap/scss/helpers';
+
+// 9. The utility classes, written from the `$utilities` map.
+@import 'bootstrap/scss/utilities/api';

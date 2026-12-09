@@ -75,10 +75,12 @@ export class BootstrapCarouselTraits extends SpyneTrait {
       .filter((control) => control.tagName === 'A')
       .forEach((control) => {
         control.dataset.eventPreventDefault = 'true';
+        control.dataset.href = control.getAttribute('href') ?? '';
       });
 
     if (optionIsOn(el.dataset.bsTouch) && touchIsSupported()) {
       el.classList.add('pointer-event');
+      el.dataset.swipes = 'true';
       el.querySelectorAll(`${ITEM} img`).forEach((img) => {
         img.dataset.eventPreventDefault = 'true';
       });

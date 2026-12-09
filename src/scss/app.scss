@@ -1,11 +1,16 @@
 // 1. Bootstrap, compiled from its own Sass. It comes first: it is the base the
-//    Shell's own parts are drawn on.
+//    Shell's own parts are drawn on. To customize it, see
+//    00-bootstrap/customize.
 @use '00-bootstrap/bootstrap';
-@use '00-bootstrap/bridge';
-@use '00-bootstrap/shell';
+
+//    What SpyneJS's Shell needs of Bootstrap, and nothing of Bootstrap's own:
+//    the Shell's words for colours given Bootstrap's values, and the page's
+//    frame.
+@use '00-bootstrap/spynejs/bridge';
+@use '00-bootstrap/spynejs/shell';
 
 // 2. The Shell's own parts. Their colours are the Shell's words, which
-//    00-bootstrap/bridge gives Bootstrap's values.
+//    00-bootstrap/spynejs/bridge gives Bootstrap's values.
 @use '03-components/ui/containers';
 
 @use '03-components/pages/pages.scss';

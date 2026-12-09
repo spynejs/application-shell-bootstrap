@@ -27,8 +27,7 @@ export class ChannelBootstrapAlertTraits extends SpyneTrait {
    * and only that alert's view can tell: the press itself is passed on.
    */
   static channelBootstrapAlert$OnDismissClick(e) {
-    const href = e.srcElement.el.getAttribute('href');
-    const target = targetSelectorFrom({ ...e.payload, href });
+    const target = targetSelectorFrom(e.payload);
 
     if (target !== '') {
       this.channelBootstrapAlert$Close(target);

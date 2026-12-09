@@ -14,6 +14,16 @@ export class BootstrapDropdownTraits extends SpyneTrait {
     super(context, traitPrefix);
   }
 
+  // The toggle and the menu are told whose they are. The payload of a press or
+  // a key on either is its dataset, so the dropdown's id goes with it.
+  static bsDropdown$Prepare(props = this.props) {
+    const { el } = props;
+
+    el.querySelectorAll(`${TOGGLE}, ${MENU}`).forEach((part) => {
+      part.dataset.dropdownId = el.id;
+    });
+  }
+
   static bsDropdown$IsOpen(el) {
     return el.querySelector(MENU)?.classList.contains('show') === true;
   }
