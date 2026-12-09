@@ -13,6 +13,10 @@ the Bootstrap project. See [NOTICE.md](NOTICE.md).
 Use it as the starting point for an application that needs routing and a page
 structure from the outset, and is written in Bootstrap's classes.
 
+See it running at [bootstrap.spynejs.com](https://bootstrap.spynejs.com): a gallery
+built on this template, with a page for each page of Bootstrap's documentation of
+its components, forms, layout, content and customization.
+
 For the Shell in its own design, see
 [application-shell](https://github.com/spynejs/application-shell). For a minimal
 starting point, see
