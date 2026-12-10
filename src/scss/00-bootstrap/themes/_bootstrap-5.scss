@@ -1,0 +1,83 @@
+// The theme: Bootstrap 5. The project's default, and Bootstrap 5.3.9 as it is.
+//
+// It sets none of Bootstrap's variables, so every component is drawn in
+// Bootstrap 5's own colours. What it gives is Bootstrap 6's custom properties
+// (../tokens/emit) with Bootstrap 5's colours in them, so that a rule written
+// with `--bs-primary-fg` or `--bs-bg-2` works in this theme as in any other.
+//
+// A scale here is Bootstrap 6's recipe on Bootstrap 5's colour: `--bs-blue-500`
+// is #0d6efd, and `--bs-blue-100` is that mixed with white as Bootstrap 6 mixes
+// it. The five scales Bootstrap 5 has no colour for (violet, amber, lime, brown,
+// pewter) are Bootstrap 6's.
+@use 'sass:map';
+@use 'sass:meta';
+@use '../tokens/recipe';
+
+$theme-primary-scale: null !default;
+$theme-accent-scale: null !default;
+
+$spyne-theme-name: 'bootstrap-5';
+
+// Bootstrap 5.3.9's colours, from its scss/_variables.scss.
+$spyne-theme-bases: map.merge(
+  recipe.$bases,
+  (
+    'blue': #0d6efd,
+    'indigo': #6610f2,
+    'purple': #6f42c1,
+    'pink': #d63384,
+    'red': #dc3545,
+    'orange': #fd7e14,
+    'yellow': #ffc107,
+    'green': #198754,
+    'teal': #20c997,
+    'cyan': #0dcaf0,
+    'gray': #adb5bd,
+  )
+);
+
+// Bootstrap 5's grays are nine chosen colours, not a mixed scale, and Bootstrap
+// writes `--bs-gray-100` to `--bs-gray-900` itself: those stand. The four stops
+// it has none for are set between its own: 025 and 050 between white and
+// gray-100, 950 and 975 between gray-900 and black.
+$spyne-theme-fixed: (
+  'gray': (
+    '025': #fcfcfd,
+    '050': #fafbfc,
+    '100': #f8f9fa,
+    '200': #e9ecef,
+    '300': #dee2e6,
+    '400': #ced4da,
+    '500': #adb5bd,
+    '600': #6c757d,
+    '700': #495057,
+    '800': #343a40,
+    '900': #212529,
+    '950': #1a1d20,
+    '975': #121416,
+  ),
+);
+$spyne-theme-written-by-bootstrap: (
+  'gray': '100' '200' '300' '400' '500' '600' '700' '800' '900',
+);
+
+// The layers are Bootstrap 5's own body colours where it has one: Bootstrap 6
+// says `.bg-body-tertiary` becomes `.bg-1` and `.bg-body-secondary` `.bg-2`.
+$spyne-theme-layers: (
+  'bg-body': var(--bs-body-bg),
+  'bg-1': var(--bs-tertiary-bg),
+  'bg-2': var(--bs-secondary-bg),
+  'bg-3': light-dark(var(--bs-gray-300), var(--bs-gray-700)),
+  'bg-4': light-dark(var(--bs-gray-400), var(--bs-gray-600)),
+  'fg-body': var(--bs-body-color),
+  'fg-1': light-dark(var(--bs-gray-800), var(--bs-gray-300)),
+  'fg-2': var(--bs-secondary-color),
+  'fg-3': var(--bs-tertiary-color),
+  'fg-4': light-dark(var(--bs-gray-500), var(--bs-gray-600)),
+  'border-body': var(--bs-border-color),
+  'border-muted': var(--bs-border-color),
+  'border-subtle': light-dark(var(--bs-gray-200), var(--bs-gray-800)),
+  'border-emphasized': light-dark(var(--bs-gray-500), var(--bs-gray-600)),
+);
+
+@import 'resolve';

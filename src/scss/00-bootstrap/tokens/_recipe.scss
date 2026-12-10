@@ -1,0 +1,223 @@
+// Bootstrap 6's colour recipe, as its source gives it (bootstrap@6.0.0-alpha.2,
+// scss/_colors.scss and scss/_theme.scss, MIT, Copyright The Bootstrap Authors).
+// Read from an alpha: Bootstrap may change any of it before 6.0.0.
+//
+// Nothing here writes CSS. A theme (../themes) reads it to set Bootstrap 5's
+// own variables; ./emit reads it to write Bootstrap 6's custom properties.
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+
+// The sixteen scales' colours at stop 500.
+$bases: (
+  'blue': oklch(60% 0.24 240),
+  'indigo': oklch(56% 0.26 288),
+  'violet': oklch(56% 0.24 300),
+  'purple': oklch(56% 0.24 320),
+  'pink': oklch(60% 0.22 4),
+  'red': oklch(60% 0.22 20),
+  'orange': oklch(70% 0.22 52),
+  'amber': oklch(79% 0.2 78),
+  'yellow': oklch(88% 0.24 88),
+  'lime': oklch(65% 0.24 135),
+  'green': oklch(64% 0.22 160),
+  'teal': oklch(68% 0.22 190),
+  'cyan': oklch(69% 0.22 220),
+  'brown': oklch(60% 0.12 54),
+  'gray': oklch(60% 0.02 245),
+  'pewter': oklch(65% 0.01 290),
+);
+
+// How much white a stop under 500 is mixed with, and how much black one over.
+$tints: (
+  '025': 94%,
+  '050': 90%,
+  '100': 80%,
+  '200': 60%,
+  '300': 40%,
+  '400': 20%,
+);
+$shades: (
+  '600': 16%,
+  '700': 32%,
+  '800': 48%,
+  '900': 64%,
+  '950': 70%,
+  '975': 76%,
+);
+$stops:
+  '025', '050', '100', '200', '300', '400', '500', '600', '700', '800', '900',
+  '950', '975';
+
+// The eight theme colours and the scale each takes in Bootstrap 6.
+$role-scales: (
+  'primary': 'blue',
+  'accent': 'indigo',
+  'success': 'green',
+  'danger': 'red',
+  'warning': 'yellow',
+  'info': 'cyan',
+  'inverse': 'gray',
+  'secondary': 'gray',
+);
+
+// A colour as Bootstrap 5's Sass can use it: sRGB, inside the gamut, whole
+// channels. Bootstrap 5 works its tints, shades and contrasts out with the
+// older colour functions, which take nothing else.
+@function to-srgb($colour) {
+  $inside: color.to-gamut(color.to-space($colour, rgb), $method: local-minde);
+
+  @return rgb(
+    math.round(color.channel($inside, 'red')),
+    math.round(color.channel($inside, 'green')),
+    math.round(color.channel($inside, 'blue'))
+  );
+}
+
+// One stop of a scale, worked out here: for Bootstrap 5's variables.
+@function stop-colour($base, $stop) {
+  @if $stop == '500' {
+    @return to-srgb($base);
+  }
+
+  @if map.has-key($tints, $stop) {
+    @return to-srgb(
+      color.mix(#fff, $base, map.get($tints, $stop), $method: oklch)
+    );
+  }
+
+  @return to-srgb(
+    color.mix(#000, $base, map.get($shades, $stop), $method: oklch)
+  );
+}
+
+// One stop of a scale, left for the browser to work out: for the custom
+// properties, written as Bootstrap 6 writes them.
+@function stop-css($base, $stop) {
+  @if $stop == '500' {
+    @return $base;
+  }
+
+  @if map.has-key($tints, $stop) {
+    @return color-mix(
+      in oklch,
+      var(--bs-white) map.get($tints, $stop),
+      #{$base}
+    );
+  }
+
+  @return color-mix(
+    in oklch,
+    var(--bs-black) map.get($shades, $stop),
+    #{$base}
+  );
+}
+
+@function ref($scale, $stop) {
+  @return var(--bs-#{$scale}-#{$stop});
+}
+
+@function both($light, $dark) {
+  @return light-dark(#{$light}, #{$dark});
+}
+
+// The nine roles of one theme colour, as custom-property values, for the scale
+// `$s`. Bootstrap 6 writes the six chromatic colours to one pattern with a few
+// differences, kept here; `inverse` and `secondary` are its own, on gray.
+@function roles($colour, $s) {
+  @if $colour == 'inverse' {
+    @return (
+      'base': ref($s, '900'),
+      'fg': both(ref($s, '900'), ref($s, '200')),
+      'fg-emphasis': both(ref($s, '975'), var(--bs-white)),
+      'bg': both(ref($s, '900'), ref($s, '025')),
+      'bg-subtle': both(ref($s, '100'), ref($s, '900')),
+      'bg-muted': both(ref($s, '200'), ref($s, '300')),
+      'border': both(ref($s, '400'), ref($s, '100')),
+      'focus-ring': color-mix(
+          in oklch,
+          both(ref($s, '900'), ref($s, '100')) 50%,
+          var(--bs-bg-body)
+        ),
+      'contrast': both(var(--bs-white), ref($s, '900'))
+    );
+  }
+
+  @if $colour == 'secondary' {
+    @return (
+      'base': ref($s, '200'),
+      'fg': both(ref($s, '600'), ref($s, '400')),
+      'fg-emphasis': both(ref($s, '800'), ref($s, '200')),
+      'bg': both(ref($s, '100'), ref($s, '600')),
+      'bg-subtle': both(ref($s, '050'), ref($s, '800')),
+      'bg-muted': both(ref($s, '100'), ref($s, '700')),
+      'border': both(ref($s, '300'), ref($s, '600')),
+      'focus-ring': color-mix(
+          in oklch,
+          both(ref($s, '500'), ref($s, '300')) 50%,
+          var(--bs-bg-body)
+        ),
+      'contrast': both(ref($s, '900'), var(--bs-white))
+    );
+  }
+
+  $fg-light: ref($s, if($colour == 'warning', '700', '600'));
+  $fg-dark: ref($s, '400');
+  $ring-dark: color-mix(in oklch, ref($s, '500') 75%, var(--bs-bg-body));
+
+  @if $colour == 'accent' {
+    $fg-dark: color-mix(in oklch, ref($s, '400'), ref($s, '300'));
+  }
+
+  @if $colour == 'warning' {
+    $ring-dark: color-mix(in oklch, ref($s, '400') 85%, var(--bs-bg-body));
+  }
+
+  @return (
+    'base': ref($s, '500'),
+    'fg': both($fg-light, $fg-dark),
+    'fg-emphasis': both(
+        ref($s, '800'),
+        ref($s, if($colour == 'primary', '200', '300'))
+      ),
+    'bg': ref($s, '500'),
+    'bg-subtle': both(ref($s, '100'), ref($s, '900')),
+    'bg-muted': both(ref($s, '200'), ref($s, '800')),
+    'border': both(ref($s, '300'), ref($s, '600')),
+    'focus-ring': both(
+        color-mix(in oklch, ref($s, '500') 50%, var(--bs-bg-body)),
+        $ring-dark
+      ),
+    'contrast': if(
+        list.index('warning' 'info', $colour),
+        var(--bs-gray-900),
+        var(--bs-white)
+      )
+  );
+}
+
+// The numbered layers, and the borders, on the gray scale `$g`.
+@function layers($g) {
+  @return (
+    'bg-body': both(var(--bs-white), ref($g, '975')),
+    'bg-1': both(ref($g, '025'), ref($g, '950')),
+    'bg-2': both(ref($g, '050'), ref($g, '900')),
+    'bg-3': both(ref($g, '100'), ref($g, '800')),
+    'bg-4': both(ref($g, '200'), ref($g, '700')),
+    'fg-body': both(ref($g, '900'), ref($g, '050')),
+    'fg-1': both(ref($g, '800'), ref($g, '200')),
+    'fg-2': both(ref($g, '700'), ref($g, '300')),
+    'fg-3': both(ref($g, '600'), ref($g, '500')),
+    'fg-4': both(ref($g, '500'), ref($g, '600')),
+    'border-bg': var(--bs-bg-body),
+    'border-body': both(ref($g, '300'), ref($g, '800')),
+    'border-muted': both(ref($g, '200'), ref($g, '800')),
+    'border-subtle': both(
+        color-mix(in oklch, ref($g, '100'), ref($g, '200')),
+        color-mix(in oklch, ref($g, '800'), ref($g, '900'))
+      ),
+    'border-emphasized': both(ref($g, '400'), ref($g, '600'))
+  );
+}

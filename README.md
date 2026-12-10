@@ -45,6 +45,25 @@ starting point, see
 Where a component stops short of Bootstrap's own script is listed in
 [AGENTS.md](AGENTS.md), under "Bootstrap".
 
+## Themes and Bootstrap 6's tokens
+
+The project is built on Bootstrap 5, and adds what Bootstrap 6 brings as it
+matures. The first of it is here: Bootstrap 6's colour tokens, as a layer of
+custom properties over Bootstrap 5.
+
+- **The tokens.** Bootstrap 6's palette (`--bs-blue-025` to `--bs-pewter-975`,
+  sixteen scales of thirteen stops), the nine roles of each theme colour
+  (`--bs-primary-fg`, `--bs-success-bg-muted`, `--bs-accent-border`) and its
+  numbered layers (`--bs-bg-1`, `--bs-fg-2`), in every theme.
+- **The themes.** `bootstrap-5`, the default, is Bootstrap 5 as it is.
+  `bootstrap-6` builds the same Bootstrap 5 components in Bootstrap 6's colours.
+  `npm run theme -- bootstrap-6` changes theme, and `--primary violet` or
+  `--accent pink` gives a theme colour another of the sixteen scales.
+
+Bootstrap 6 is in alpha, and its components are not used here. What is written,
+what is left to Bootstrap 5, and where the `bootstrap-6` theme is not Bootstrap 6,
+are in [src/scss/00-bootstrap/tokens/README.md](src/scss/00-bootstrap/tokens/README.md).
+
 ## Requirements
 
 Node.js 18 or newer.
@@ -73,6 +92,7 @@ npm start
 | `npm run lint` | ESLint |
 | `npm run lint:fix` | ESLint with autofix |
 | `npm run format` | Prettier over `src/` |
+| `npm run theme` | Says which theme the project is built in; `npm run theme -- bootstrap-6` changes it |
 
 Under `npm start`, ctrl+alt+p turns the CMS and the console off for the browser tab, and the same keys turn them on again.
 

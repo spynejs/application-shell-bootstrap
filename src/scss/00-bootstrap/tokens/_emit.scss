@@ -1,0 +1,110 @@
+// Bootstrap 6's custom properties, written after Bootstrap 5's CSS from the
+// theme's colours (../themes) by Bootstrap 6's recipe (./recipe).
+//
+//   the palette        --bs-blue-025 ... --bs-pewter-975, sixteen scales of thirteen
+//   the theme colours  --bs-primary-base, -fg, -fg-emphasis, -bg, -bg-subtle,
+//                      -bg-muted, -border, -focus-ring, -contrast, for each of eight
+//   the layers         --bs-bg-body, --bs-bg-1 ... -4, --bs-fg-body, --bs-fg-1 ... -4
+//   the borders        --bs-border-bg, -body, -muted, -subtle, -emphasized
+//   the helpers        .theme-primary and the rest, .theme-reset
+//   the layer classes  .bg-1 ... .bg-4, .fg-1 ... .fg-4
+//
+// A name Bootstrap 5 already writes is left to Bootstrap 5, and is not written
+// here: see ./README.md.
+@use 'sass:list';
+@use 'sass:map';
+@use 'recipe';
+
+// Bootstrap 5 writes these itself. All but one mean what Bootstrap 6 means by
+// them. `--bs-secondary-bg` does not: in Bootstrap 5 it is the body's second
+// background, which its components read.
+$spyne-token-names-bootstrap-writes:
+  'primary-bg-subtle', 'secondary-bg-subtle', 'success-bg-subtle',
+  'info-bg-subtle', 'warning-bg-subtle', 'danger-bg-subtle', 'secondary-bg';
+
+// The palette does not change with the colour mode, and names nothing that
+// does: once, on the root.
+:root {
+  @each $scale, $base in $spyne-theme-bases {
+    $fixed: map.get($spyne-theme-fixed, $scale);
+    $written: map.get($spyne-theme-written-by-bootstrap, $scale);
+
+    @each $stop in recipe.$stops {
+      @if not($written and list.index($written, $stop)) {
+        --bs-#{$scale}-#{$stop}: #{if(
+            $fixed,
+            map.get($fixed, $stop),
+            recipe.stop-css($base, $stop)
+          )};
+      }
+    }
+  }
+}
+
+// `light-dark()` answers by the colour scheme of the element it is used on.
+// Bootstrap 5 says `dark` where its dark mode is; this says `light` where its
+// light mode is set inside a dark one.
+[data-bs-theme='light'] {
+  color-scheme: light;
+}
+
+// The theme colours and the layers are written wherever Bootstrap writes its
+// own, so that one naming another of Bootstrap's (`--bs-body-bg`) reads the
+// value that element has.
+:root,
+[data-bs-theme] {
+  @each $name, $value in map.merge(recipe.layers('gray'), $spyne-theme-layers) {
+    --bs-#{$name}: #{$value};
+  }
+
+  @each $colour, $scale in $spyne-theme-role-scales {
+    @each $role, $value in recipe.roles($colour, $scale) {
+      @if not
+        list.index($spyne-token-names-bootstrap-writes, '#{$colour}-#{$role}')
+      {
+        --bs-#{$colour}-#{$role}: #{$value};
+      }
+    }
+  }
+}
+
+// Bootstrap 6's helpers: an element with `.theme-success` has the nine roles of
+// success under one name, `--bs-theme-bg`, `--bs-theme-fg` and the rest, for
+// whatever is inside it to be drawn with. `.theme-reset` takes them off.
+@each $colour, $scale in $spyne-theme-role-scales {
+  .theme-#{$colour} {
+    @each $role, $value in recipe.roles($colour, $scale) {
+      @if $colour == 'secondary' and $role == 'bg' {
+        --bs-theme-#{$role}: #{$value};
+      } @else {
+        --bs-theme-#{$role}: var(--bs-#{$colour}-#{$role});
+      }
+    }
+  }
+}
+
+.theme-reset {
+  @each $role, $value in recipe.roles('primary', 'blue') {
+    --bs-theme-#{$role}: initial;
+  }
+}
+
+.theme-contrast {
+  --bs-theme-fg: var(--bs-theme-contrast);
+  --bs-theme-fg-emphasis: var(--bs-theme-contrast);
+}
+
+.theme-muted {
+  --bs-theme-fg: var(--bs-theme-fg-emphasis);
+}
+
+// The layers as classes, by Bootstrap 6's names.
+@each $n in 1, 2, 3, 4 {
+  .bg-#{$n} {
+    background-color: var(--bs-bg-#{$n});
+  }
+
+  .fg-#{$n} {
+    color: var(--bs-fg-#{$n});
+  }
+}

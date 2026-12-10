@@ -6,8 +6,12 @@
 // order leaves for them:
 //
 //   customize/variables   before Bootstrap's variables
+//   customize/theme       after them, and still before Bootstrap's: a theme
+//                         sets only what customize/variables left unset
 //   customize/maps        before Bootstrap's maps
 //   customize/utilities   before the utility classes are written
+//
+// and, after Bootstrap's own CSS, Bootstrap 6's custom properties (tokens/emit).
 //
 // Nothing in node_modules/bootstrap is edited. A part of Bootstrap the project
 // does not use can be left out by commenting its line out below; the parts
@@ -25,6 +29,7 @@
 
 // 2. This project's variables.
 @import 'customize/variables';
+@import 'customize/theme';
 
 // 3. Bootstrap's variables: each takes its default only where step 2 left it
 //    unset.
@@ -80,3 +85,6 @@
 
 // 9. The utility classes, written from the `$utilities` map.
 @import 'bootstrap/scss/utilities/api';
+
+// 10. Bootstrap 6's custom properties, from the theme's colours.
+@import 'tokens/emit';

@@ -1,0 +1,78 @@
+// What every theme does once it has said its colours: decide which scale each
+// theme colour takes, and hand Bootstrap 5 its `$primary` if a scale was asked
+// for by name.
+//
+//   a `$primary` set in customize/variables   the scale `brand`, made from it
+//   `$theme-primary-scale: 'violet'`          that scale (written by `npm run theme`)
+//   neither                                   the theme's own
+@use 'sass:map';
+@use 'sass:meta';
+@use '../tokens/recipe';
+
+$spyne-theme-role-scales: recipe.$role-scales;
+$spyne-theme-brand: null;
+
+@if meta.global-variable-exists('primary') {
+  $spyne-theme-brand: $primary;
+}
+
+@if $spyne-theme-brand {
+  $spyne-theme-bases: map.merge(
+    $spyne-theme-bases,
+    (
+      'brand': $spyne-theme-brand,
+    )
+  );
+  $spyne-theme-role-scales: map.merge(
+    $spyne-theme-role-scales,
+    (
+      'primary': 'brand',
+    )
+  );
+} @else if $theme-primary-scale {
+  @if not map.has-key($spyne-theme-bases, $theme-primary-scale) {
+    @error 'No scale is named "#{$theme-primary-scale}". The scales: #{map.keys($spyne-theme-bases)}.';
+  }
+
+  $spyne-theme-role-scales: map.merge(
+    $spyne-theme-role-scales,
+    (
+      'primary': $theme-primary-scale,
+    )
+  );
+}
+
+@if $theme-accent-scale {
+  @if not map.has-key($spyne-theme-bases, $theme-accent-scale) {
+    @error 'No scale is named "#{$theme-accent-scale}". The scales: #{map.keys($spyne-theme-bases)}.';
+  }
+
+  $spyne-theme-role-scales: map.merge(
+    $spyne-theme-role-scales,
+    (
+      'accent': $theme-accent-scale,
+    )
+  );
+}
+
+// One stop of the scale a theme colour takes, as a colour Bootstrap 5's Sass
+// can use.
+@function spyne-theme-stop($role, $stop) {
+  $scale: map.get($spyne-theme-role-scales, $role);
+  $fixed: map.get($spyne-theme-fixed, $scale);
+
+  @if $fixed {
+    @return map.get($fixed, $stop);
+  }
+
+  @return recipe.stop-colour(map.get($spyne-theme-bases, $scale), $stop);
+}
+
+// A scale asked for by name is Bootstrap's `$primary`.
+$spyne-theme-asked-primary: null;
+
+@if not $spyne-theme-brand and $theme-primary-scale {
+  $spyne-theme-asked-primary: spyne-theme-stop('primary', '500');
+}
+
+$primary: $spyne-theme-asked-primary !default;

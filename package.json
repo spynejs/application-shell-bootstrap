@@ -13,7 +13,8 @@
     "lint:fix": "eslint --config eslint.config.js --fix",
     "format": "prettier --write 'src/**/*.{js,css,scss,html}'",
     "test": "npm run test:grammar && web-test-runner --config web-test-runner.config.js",
-    "test:grammar": "node scripts/check-grammar.mjs"
+    "test:grammar": "node scripts/check-grammar.mjs",
+    "theme": "node scripts/theme.mjs"
   },
   "dependencies": {
     "dompurify": "^3.2.4",

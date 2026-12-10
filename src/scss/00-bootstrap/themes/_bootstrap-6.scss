@@ -1,0 +1,137 @@
+// The theme: Bootstrap 6's colours, on Bootstrap 5.3.9.
+//
+// Bootstrap 6 is in alpha. This theme takes its palette and the roles it gives
+// each theme colour (../tokens/recipe, read from bootstrap@6.0.0-alpha.2) and
+// sets Bootstrap 5's own variables with them, each at the place Bootstrap 5's
+// documentation gives for it. Nothing in Bootstrap's Sass is edited: every
+// component is still Bootstrap 5's, compiled with other colours.
+//
+// What follows from that is in ../tokens/README.md: where Bootstrap 5 has one
+// colour and Bootstrap 6 two, and what of Bootstrap 6 is not here.
+@use 'sass:map';
+@use '../tokens/recipe';
+
+$theme-primary-scale: null !default;
+$theme-accent-scale: null !default;
+
+$spyne-theme-name: 'bootstrap-6';
+$spyne-theme-bases: recipe.$bases;
+$spyne-theme-fixed: ();
+$spyne-theme-written-by-bootstrap: ();
+$spyne-theme-layers: ();
+
+@import 'resolve';
+
+@function spyne-theme-scale($scale, $stop) {
+  @return recipe.stop-colour(map.get($spyne-theme-bases, $scale), $stop);
+}
+
+// The palette.
+$white: #fff !default;
+$black: #000 !default;
+$gray-100: spyne-theme-scale('gray', '100') !default;
+$gray-200: spyne-theme-scale('gray', '200') !default;
+$gray-300: spyne-theme-scale('gray', '300') !default;
+$gray-400: spyne-theme-scale('gray', '400') !default;
+$gray-500: spyne-theme-scale('gray', '500') !default;
+$gray-600: spyne-theme-scale('gray', '600') !default;
+$gray-700: spyne-theme-scale('gray', '700') !default;
+$gray-800: spyne-theme-scale('gray', '800') !default;
+$gray-900: spyne-theme-scale('gray', '900') !default;
+$blue: spyne-theme-scale('blue', '500') !default;
+$indigo: spyne-theme-scale('indigo', '500') !default;
+$purple: spyne-theme-scale('purple', '500') !default;
+$pink: spyne-theme-scale('pink', '500') !default;
+$red: spyne-theme-scale('red', '500') !default;
+$orange: spyne-theme-scale('orange', '500') !default;
+$yellow: spyne-theme-scale('yellow', '500') !default;
+$green: spyne-theme-scale('green', '500') !default;
+$teal: spyne-theme-scale('teal', '500') !default;
+$cyan: spyne-theme-scale('cyan', '500') !default;
+
+// The theme colours. `$secondary` is the one that does not follow: Bootstrap 6's
+// secondary is a light gray with dark words on it, and its own darker colour
+// for text. Bootstrap 5 has one `$secondary` for both, so it takes the one
+// that can be read as text.
+$primary: spyne-theme-stop('primary', '500') !default;
+$secondary: spyne-theme-stop('secondary', '600') !default;
+$success: spyne-theme-stop('success', '500') !default;
+$info: spyne-theme-stop('info', '500') !default;
+$warning: spyne-theme-stop('warning', '500') !default;
+$danger: spyne-theme-stop('danger', '500') !default;
+
+// The words on a theme colour. Bootstrap 6 puts white on primary, success and
+// danger and gray-900 on warning and info. Bootstrap 5 chooses by contrast: at
+// its own 4.5 it would put dark words on all five, at 3 it chooses as
+// Bootstrap 6 does.
+$min-contrast-ratio: 3 !default;
+$color-contrast-dark: $gray-900 !default;
+
+// Each theme colour's emphasis, subtle background and border, light and dark.
+$primary-text-emphasis: spyne-theme-stop('primary', '800') !default;
+$primary-bg-subtle: spyne-theme-stop('primary', '100') !default;
+$primary-border-subtle: spyne-theme-stop('primary', '300') !default;
+$primary-text-emphasis-dark: spyne-theme-stop('primary', '200') !default;
+$primary-bg-subtle-dark: spyne-theme-stop('primary', '900') !default;
+$primary-border-subtle-dark: spyne-theme-stop('primary', '600') !default;
+
+$secondary-text-emphasis: spyne-theme-stop('secondary', '800') !default;
+$secondary-bg-subtle: spyne-theme-stop('secondary', '050') !default;
+$secondary-border-subtle: spyne-theme-stop('secondary', '300') !default;
+$secondary-text-emphasis-dark: spyne-theme-stop('secondary', '200') !default;
+$secondary-bg-subtle-dark: spyne-theme-stop('secondary', '800') !default;
+$secondary-border-subtle-dark: spyne-theme-stop('secondary', '600') !default;
+
+$success-text-emphasis: spyne-theme-stop('success', '800') !default;
+$success-bg-subtle: spyne-theme-stop('success', '100') !default;
+$success-border-subtle: spyne-theme-stop('success', '300') !default;
+$success-text-emphasis-dark: spyne-theme-stop('success', '300') !default;
+$success-bg-subtle-dark: spyne-theme-stop('success', '900') !default;
+$success-border-subtle-dark: spyne-theme-stop('success', '600') !default;
+
+$info-text-emphasis: spyne-theme-stop('info', '800') !default;
+$info-bg-subtle: spyne-theme-stop('info', '100') !default;
+$info-border-subtle: spyne-theme-stop('info', '300') !default;
+$info-text-emphasis-dark: spyne-theme-stop('info', '300') !default;
+$info-bg-subtle-dark: spyne-theme-stop('info', '900') !default;
+$info-border-subtle-dark: spyne-theme-stop('info', '600') !default;
+
+$warning-text-emphasis: spyne-theme-stop('warning', '800') !default;
+$warning-bg-subtle: spyne-theme-stop('warning', '100') !default;
+$warning-border-subtle: spyne-theme-stop('warning', '300') !default;
+$warning-text-emphasis-dark: spyne-theme-stop('warning', '300') !default;
+$warning-bg-subtle-dark: spyne-theme-stop('warning', '900') !default;
+$warning-border-subtle-dark: spyne-theme-stop('warning', '600') !default;
+
+$danger-text-emphasis: spyne-theme-stop('danger', '800') !default;
+$danger-bg-subtle: spyne-theme-stop('danger', '100') !default;
+$danger-border-subtle: spyne-theme-stop('danger', '300') !default;
+$danger-text-emphasis-dark: spyne-theme-stop('danger', '300') !default;
+$danger-bg-subtle-dark: spyne-theme-stop('danger', '900') !default;
+$danger-border-subtle-dark: spyne-theme-stop('danger', '600') !default;
+
+// The body and its layers: Bootstrap 6's bg-body, bg-1, bg-2 and fg-body,
+// fg-2, fg-3, in the places Bootstrap 5 keeps its body, tertiary and secondary.
+$body-bg: $white !default;
+$body-color: $gray-900 !default;
+$body-tertiary-bg: spyne-theme-scale('gray', '025') !default;
+$body-secondary-bg: spyne-theme-scale('gray', '050') !default;
+$body-secondary-color: $gray-700 !default;
+$body-tertiary-color: $gray-600 !default;
+$border-color: $gray-200 !default;
+
+$body-bg-dark: spyne-theme-scale('gray', '975') !default;
+$body-color-dark: spyne-theme-scale('gray', '050') !default;
+$body-tertiary-bg-dark: spyne-theme-scale('gray', '950') !default;
+$body-secondary-bg-dark: $gray-900 !default;
+$body-secondary-color-dark: $gray-300 !default;
+$body-tertiary-color-dark: $gray-500 !default;
+$border-color-dark: $gray-700 !default;
+
+// Links are the primary colour, and its lighter text colour in dark. Code is
+// the second layer of text, where Bootstrap 5's is pink.
+$link-color: $primary !default;
+$link-shade-percentage: 10% !default;
+$link-color-dark: spyne-theme-stop('primary', '400') !default;
+$code-color: $gray-700 !default;
+$code-color-dark: $gray-300 !default;
