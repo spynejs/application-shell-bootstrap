@@ -344,7 +344,7 @@ const read = async (page) => {
         styleReads += 1;
         // What the page writes in the same turn as a read of the drawn
         // page's styles is taken to be made from them. Nothing is drawn here,
-        // so such a value can be wrong (a colour read as none), and a wrong
+        // so such a value can be wrong (a color read as none), and a wrong
         // value is worse than a gap: it is noted, and left out of the page.
         if (!reading) {
           reading = true;

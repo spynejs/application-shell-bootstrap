@@ -46,7 +46,7 @@ This app is on the Bootstrap template: Bootstrap 5.3.9's CSS and markup on the S
 }
 ```
 
-A page item is drawn by `BootstrapRegionView`, which makes the markup in it behave. Nothing is initialised by hand, tooltips and popovers included.
+A page item is drawn by `BootstrapRegionView`, which makes the markup in it behave. Nothing is initialized by hand, tooltips and popovers included.
 
 Write the markup in a template file, not as a string in the model: a template written inline in `app.model.json` is sanitised as data, and `<button>` and `data-*` attributes do not survive it.
 
@@ -83,11 +83,11 @@ Everything else in Bootstrap's documentation (badges, breadcrumbs, cards, forms,
 
 Customize Bootstrap the way its documentation says to, in `src/scss/00-bootstrap/customize/`: `_variables.scss` for its variables and `$enable-*` options, `_maps.scss` for its maps (`$theme-colors`, `$spacers`), `_utilities.scss` for its utilities API. `src/scss/00-bootstrap/_bootstrap.scss` is Bootstrap's own entry written out in its documented order, with those three files at the places that order leaves for them; a part of Bootstrap that is not used can be commented out there. Never edit `node_modules/bootstrap`.
 
-What SpyneJS's Shell needs of Bootstrap is in `src/scss/00-bootstrap/spynejs/`: `_bridge.scss` gives the Shell's own chrome (header, menu drawer, footer, breadcrumbs, cards) Bootstrap's values through CSS variables, so it follows a customization and the colour modes by itself; `_shell.scss` is the page's frame. The Shell's page-item container is the class `shell-page-item`; `page-item` is Bootstrap's pagination class.
+What SpyneJS's Shell needs of Bootstrap is in `src/scss/00-bootstrap/spynejs/`: `_bridge.scss` gives the Shell's own chrome (header, menu drawer, footer, breadcrumbs, cards) Bootstrap's values through CSS variables, so it follows a customization and the color modes by itself; `_shell.scss` is the page's frame. The Shell's page-item container is the class `shell-page-item`; `page-item` is Bootstrap's pagination class.
 
 ### Where it stops short of Bootstrap's script
 
-- No event can be cancelled: an action on the channel has already happened.
+- No event can be canceled: an action on the channel has already happened.
 - Tooltips and popovers: `data-bs-container` is ignored (a tip is always put in the app's overlay host); `placement: 'auto'` and the `selector`, `template`, `sanitize`, `boundary` and `popperConfig` options are not taken; HTML in a tip goes through Bootstrap's default allow-list. When a modal hides, every tip that is shown hides.
 - Modal-to-modal: the page behind stays locked until the last modal has closed (Bootstrap unlocks it as the first one finishes hiding).
 - Dropdown: the `boundary` and `popperConfig` options are not taken.

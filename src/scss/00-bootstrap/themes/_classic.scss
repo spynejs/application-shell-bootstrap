@@ -1,14 +1,14 @@
-// The theme: Bootstrap 5. The project's default, and Bootstrap 5.3.9 as it is.
+// The color theme: classic. The project's default.
 //
-// It sets none of Bootstrap's variables, so every component is drawn in
-// Bootstrap 5's own colours. What it gives is Bootstrap 6's custom properties
-// (../tokens/emit) with Bootstrap 5's colours in them, so that a rule written
-// with `--bs-primary-fg` or `--bs-bg-2` works in this theme as in any other.
+// Bootstrap's own colors, as Bootstrap 5.3.9 ships them. It sets none of
+// Bootstrap's variables, so every component is drawn as Bootstrap draws it.
 //
-// A scale here is Bootstrap 6's recipe on Bootstrap 5's colour: `--bs-blue-500`
-// is #0d6efd, and `--bs-blue-100` is that mixed with white as Bootstrap 6 mixes
-// it. The five scales Bootstrap 5 has no colour for (violet, amber, lime, brown,
-// pewter) are Bootstrap 6's.
+// The color tokens (../tokens/emit) are written in every theme, so a rule
+// written with `--bs-primary-fg` or `--bs-bg-2` works in this one as in any
+// other. Here a scale is made from Bootstrap's own color: `--bs-blue-500` is
+// #0d6efd, and `--bs-blue-100` is that mixed with white. The five scales
+// Bootstrap 5 has no color for (violet, amber, lime, brown, pewter) take the
+// vivid theme's.
 @use 'sass:map';
 @use 'sass:meta';
 @use '../tokens/recipe';
@@ -16,9 +16,9 @@
 $theme-primary-scale: null !default;
 $theme-accent-scale: null !default;
 
-$spyne-theme-name: 'bootstrap-5';
+$spyne-theme-name: 'classic';
 
-// Bootstrap 5.3.9's colours, from its scss/_variables.scss.
+// Bootstrap 5.3.9's colors, from its scss/_variables.scss.
 $spyne-theme-bases: map.merge(
   recipe.$bases,
   (
@@ -36,7 +36,7 @@ $spyne-theme-bases: map.merge(
   )
 );
 
-// Bootstrap 5's grays are nine chosen colours, not a mixed scale, and Bootstrap
+// Bootstrap 5's grays are nine chosen colors, not a mixed scale, and Bootstrap
 // writes `--bs-gray-100` to `--bs-gray-900` itself: those stand. The four stops
 // it has none for are set between its own: 025 and 050 between white and
 // gray-100, 950 and 975 between gray-900 and black.
@@ -61,7 +61,7 @@ $spyne-theme-written-by-bootstrap: (
   'gray': '100' '200' '300' '400' '500' '600' '700' '800' '900',
 );
 
-// The layers are Bootstrap 5's own body colours where it has one: Bootstrap 6
+// The layers are Bootstrap 5's own body colors where it has one: Bootstrap
 // says `.bg-body-tertiary` becomes `.bg-1` and `.bg-body-secondary` `.bg-2`.
 $spyne-theme-layers: (
   'bg-body': var(--bs-body-bg),

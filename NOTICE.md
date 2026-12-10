@@ -21,7 +21,7 @@ You are responsible for following the Pexels License yourself. In short:
   brand in a photo endorses your product. Do not present a pictured person as
   someone they are not.
 - Do not use a photo as part of a trademark, logo, or business name.
-- Check photos that show logos, brands, or recognisable people before using them
+- Check photos that show logos, brands, or recognizable people before using them
   commercially; Pexels does not guarantee that releases were obtained.
 
 Read the full terms at the links above — this summary is not legal advice and

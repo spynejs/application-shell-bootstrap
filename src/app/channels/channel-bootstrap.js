@@ -12,7 +12,7 @@ import { ChannelBootstrapTipTraits } from 'traits/channel/channel-bootstrap-tip-
 import { ChannelBootstrapCarouselTraits } from 'traits/channel/channel-bootstrap-carousel-traits.js';
 import { ChannelBootstrapScrollspyTraits } from 'traits/channel/channel-bootstrap-scrollspy-traits.js';
 
-// Bootstrap's behaviour, as a channel. No Bootstrap JavaScript runs in this
+// Bootstrap's behavior, as a channel. No Bootstrap JavaScript runs in this
 // app: what its scripts did is said here, in Bootstrap's own words, and done by
 // the views that listen.
 //

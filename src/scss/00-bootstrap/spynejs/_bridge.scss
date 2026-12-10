@@ -1,7 +1,7 @@
 // The Shell's own parts (header, drawer, footer, breadcrumbs, page items) name
-// their colours by the Shell's words: --paper, --border, --text-muted. This file
+// their colors by the Shell's words: --paper, --border, --text-muted. This file
 // gives each of those words Bootstrap's value, so the Shell's parts take
-// Bootstrap's look and follow its colour modes with no rule of their own.
+// Bootstrap's look and follow its color modes with no rule of their own.
 //
 // They are set where Bootstrap sets its own (`:root` and any element with
 // `data-bs-theme`), so a value read here is the one that element has.

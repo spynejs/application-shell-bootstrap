@@ -1,7 +1,7 @@
-// The project's theme. Written by `npm run theme`; see ../tokens/README.md.
+// The project's color theme. Written by `npm run theme`; see ../tokens/README.md.
 //
-//   npm run theme                                  says which theme this is
-//   npm run theme -- bootstrap-6                   Bootstrap 6's colours
-//   npm run theme -- bootstrap-6 --primary violet  and violet for primary
-//   npm run theme -- bootstrap-5                   Bootstrap 5's, the default
-@import '../themes/bootstrap-5';
+//   npm run theme                            says which theme this is
+//   npm run theme -- vivid                   the brighter palette
+//   npm run theme -- vivid --primary violet  and violet for primary
+//   npm run theme -- classic                 Bootstrap's own colors, the default
+@import '../themes/classic';

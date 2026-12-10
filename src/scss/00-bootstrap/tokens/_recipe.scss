@@ -1,16 +1,20 @@
-// Bootstrap 6's colour recipe, as its source gives it (bootstrap@6.0.0-alpha.2,
-// scss/_colors.scss and scss/_theme.scss, MIT, Copyright The Bootstrap Authors).
-// Read from an alpha: Bootstrap may change any of it before 6.0.0.
+// The color recipe: the sixteen colors of the vivid palette, how a scale is
+// mixed from one color, and the roles of a theme color.
+//
+// It is the one the Bootstrap project has shown for its next version, read
+// from its source (bootstrap@6.0.0-alpha.2, scss/_colors.scss and
+// scss/_theme.scss; MIT, Copyright The Bootstrap Authors). That is an alpha:
+// Bootstrap may change any of it.
 //
 // Nothing here writes CSS. A theme (../themes) reads it to set Bootstrap 5's
-// own variables; ./emit reads it to write Bootstrap 6's custom properties.
+// own variables; ./emit reads it to write the color tokens.
 @use 'sass:color';
 @use 'sass:list';
 @use 'sass:map';
 @use 'sass:math';
 @use 'sass:meta';
 
-// The sixteen scales' colours at stop 500.
+// The sixteen scales' colors at stop 500.
 $bases: (
   'blue': oklch(60% 0.24 240),
   'indigo': oklch(56% 0.26 288),
@@ -51,7 +55,7 @@ $stops:
   '025', '050', '100', '200', '300', '400', '500', '600', '700', '800', '900',
   '950', '975';
 
-// The eight theme colours and the scale each takes in Bootstrap 6.
+// The eight theme colors and the scale each takes.
 $role-scales: (
   'primary': 'blue',
   'accent': 'indigo',
@@ -63,11 +67,11 @@ $role-scales: (
   'secondary': 'gray',
 );
 
-// A colour as Bootstrap 5's Sass can use it: sRGB, inside the gamut, whole
+// A color as Bootstrap 5's Sass can use it: sRGB, inside the gamut, whole
 // channels. Bootstrap 5 works its tints, shades and contrasts out with the
-// older colour functions, which take nothing else.
-@function to-srgb($colour) {
-  $inside: color.to-gamut(color.to-space($colour, rgb), $method: local-minde);
+// older color functions, which take nothing else.
+@function to-srgb($color) {
+  $inside: color.to-gamut(color.to-space($color, rgb), $method: local-minde);
 
   @return rgb(
     math.round(color.channel($inside, 'red')),
@@ -77,7 +81,7 @@ $role-scales: (
 }
 
 // One stop of a scale, worked out here: for Bootstrap 5's variables.
-@function stop-colour($base, $stop) {
+@function stop-color($base, $stop) {
   @if $stop == '500' {
     @return to-srgb($base);
   }
@@ -94,7 +98,7 @@ $role-scales: (
 }
 
 // One stop of a scale, left for the browser to work out: for the custom
-// properties, written as Bootstrap 6 writes them.
+// properties.
 @function stop-css($base, $stop) {
   @if $stop == '500' {
     @return $base;
@@ -123,11 +127,11 @@ $role-scales: (
   @return light-dark(#{$light}, #{$dark});
 }
 
-// The nine roles of one theme colour, as custom-property values, for the scale
-// `$s`. Bootstrap 6 writes the six chromatic colours to one pattern with a few
+// The nine roles of one theme color, as custom-property values, for the scale
+// `$s`. The six chromatic colors follow one pattern with a few
 // differences, kept here; `inverse` and `secondary` are its own, on gray.
-@function roles($colour, $s) {
-  @if $colour == 'inverse' {
+@function roles($color, $s) {
+  @if $color == 'inverse' {
     @return (
       'base': ref($s, '900'),
       'fg': both(ref($s, '900'), ref($s, '200')),
@@ -145,7 +149,7 @@ $role-scales: (
     );
   }
 
-  @if $colour == 'secondary' {
+  @if $color == 'secondary' {
     @return (
       'base': ref($s, '200'),
       'fg': both(ref($s, '600'), ref($s, '400')),
@@ -163,15 +167,15 @@ $role-scales: (
     );
   }
 
-  $fg-light: ref($s, if($colour == 'warning', '700', '600'));
+  $fg-light: ref($s, if($color == 'warning', '700', '600'));
   $fg-dark: ref($s, '400');
   $ring-dark: color-mix(in oklch, ref($s, '500') 75%, var(--bs-bg-body));
 
-  @if $colour == 'accent' {
+  @if $color == 'accent' {
     $fg-dark: color-mix(in oklch, ref($s, '400'), ref($s, '300'));
   }
 
-  @if $colour == 'warning' {
+  @if $color == 'warning' {
     $ring-dark: color-mix(in oklch, ref($s, '400') 85%, var(--bs-bg-body));
   }
 
@@ -180,7 +184,7 @@ $role-scales: (
     'fg': both($fg-light, $fg-dark),
     'fg-emphasis': both(
         ref($s, '800'),
-        ref($s, if($colour == 'primary', '200', '300'))
+        ref($s, if($color == 'primary', '200', '300'))
       ),
     'bg': ref($s, '500'),
     'bg-subtle': both(ref($s, '100'), ref($s, '900')),
@@ -191,7 +195,7 @@ $role-scales: (
         $ring-dark
       ),
     'contrast': if(
-        list.index('warning' 'info', $colour),
+        list.index('warning' 'info', $color),
         var(--bs-gray-900),
         var(--bs-white)
       )

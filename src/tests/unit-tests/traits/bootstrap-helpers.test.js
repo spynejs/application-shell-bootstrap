@@ -20,7 +20,7 @@ import {
 import { sanitizeHtml } from '/src/app/traits/utils/bootstrap-sanitize.js';
 import {
   conformCarouselOptions,
-  neighbourIndex,
+  neighborIndex,
   swipeDirection,
 } from '/src/app/traits/utils/bootstrap-carousel.js';
 import { transitionMsFrom } from '/src/app/traits/utils/bootstrap-transition.js';
@@ -46,7 +46,7 @@ describe('bootstrap placement', () => {
     ).to.deep.eq({ placement: 'bottom-start', x: 400, y: 342 });
   });
 
-  it('should centre a top tooltip over its reference', () => {
+  it('should center a top tooltip over its reference', () => {
     expect(
       place({
         reference,
@@ -314,16 +314,16 @@ describe('bootstrap sanitizeHtml', () => {
 describe('bootstrap carousel helpers', () => {
   it('should come round at the ends only where it wraps', () => {
     expect(
-      neighbourIndex({ count: 3, active: 2, isNext: true, wrap: true }),
+      neighborIndex({ count: 3, active: 2, isNext: true, wrap: true }),
     ).to.eq(0);
     expect(
-      neighbourIndex({ count: 3, active: 2, isNext: true, wrap: false }),
+      neighborIndex({ count: 3, active: 2, isNext: true, wrap: false }),
     ).to.eq(2);
     expect(
-      neighbourIndex({ count: 3, active: 0, isNext: false, wrap: true }),
+      neighborIndex({ count: 3, active: 0, isNext: false, wrap: true }),
     ).to.eq(2);
     expect(
-      neighbourIndex({ count: 3, active: 1, isNext: true, wrap: true }),
+      neighborIndex({ count: 3, active: 1, isNext: true, wrap: true }),
     ).to.eq(2);
   });
 

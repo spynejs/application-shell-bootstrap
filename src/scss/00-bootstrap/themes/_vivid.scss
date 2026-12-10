@@ -1,20 +1,20 @@
-// The theme: Bootstrap 6's colours, on Bootstrap 5.3.9.
+// The color theme: vivid.
 //
-// Bootstrap 6 is in alpha. This theme takes its palette and the roles it gives
-// each theme colour (../tokens/recipe, read from bootstrap@6.0.0-alpha.2) and
-// sets Bootstrap 5's own variables with them, each at the place Bootstrap 5's
-// documentation gives for it. Nothing in Bootstrap's Sass is edited: every
-// component is still Bootstrap 5's, compiled with other colours.
+// The same Bootstrap 5.3.9 components, in a brighter palette: the one the
+// Bootstrap project has shown for its next version (../tokens/recipe says
+// where each value is read from). The theme sets Bootstrap's own variables
+// with it, each at the place Bootstrap's documentation gives for it. Nothing
+// in Bootstrap's Sass is edited, and no component is another's: they are
+// compiled with other colors.
 //
-// What follows from that is in ../tokens/README.md: where Bootstrap 5 has one
-// colour and Bootstrap 6 two, and what of Bootstrap 6 is not here.
+// What follows from that is in ../tokens/README.md.
 @use 'sass:map';
 @use '../tokens/recipe';
 
 $theme-primary-scale: null !default;
 $theme-accent-scale: null !default;
 
-$spyne-theme-name: 'bootstrap-6';
+$spyne-theme-name: 'vivid';
 $spyne-theme-bases: recipe.$bases;
 $spyne-theme-fixed: ();
 $spyne-theme-written-by-bootstrap: ();
@@ -23,7 +23,7 @@ $spyne-theme-layers: ();
 @import 'resolve';
 
 @function spyne-theme-scale($scale, $stop) {
-  @return recipe.stop-colour(map.get($spyne-theme-bases, $scale), $stop);
+  @return recipe.stop-color(map.get($spyne-theme-bases, $scale), $stop);
 }
 
 // The palette.
@@ -49,10 +49,9 @@ $green: spyne-theme-scale('green', '500') !default;
 $teal: spyne-theme-scale('teal', '500') !default;
 $cyan: spyne-theme-scale('cyan', '500') !default;
 
-// The theme colours. `$secondary` is the one that does not follow: Bootstrap 6's
-// secondary is a light gray with dark words on it, and its own darker colour
-// for text. Bootstrap 5 has one `$secondary` for both, so it takes the one
-// that can be read as text.
+// The theme colors. `$secondary` is a dark gray, as in classic: Bootstrap 5
+// uses the one color for a button and for text, so it takes one that can be
+// read as text. (The palette's own secondary is a light gray.)
 $primary: spyne-theme-stop('primary', '500') !default;
 $secondary: spyne-theme-stop('secondary', '600') !default;
 $success: spyne-theme-stop('success', '500') !default;
@@ -60,14 +59,13 @@ $info: spyne-theme-stop('info', '500') !default;
 $warning: spyne-theme-stop('warning', '500') !default;
 $danger: spyne-theme-stop('danger', '500') !default;
 
-// The words on a theme colour. Bootstrap 6 puts white on primary, success and
-// danger and gray-900 on warning and info. Bootstrap 5 chooses by contrast: at
-// its own 4.5 it would put dark words on all five, at 3 it chooses as
-// Bootstrap 6 does.
+// The words on a theme color: white on primary, success and danger, dark on
+// warning and info. Bootstrap chooses them by contrast. At classic's least
+// ratio, 4.5, it would put dark words on all five; at 3 it chooses these.
 $min-contrast-ratio: 3 !default;
 $color-contrast-dark: $gray-900 !default;
 
-// Each theme colour's emphasis, subtle background and border, light and dark.
+// Each theme color's emphasis, subtle background and border, light and dark.
 $primary-text-emphasis: spyne-theme-stop('primary', '800') !default;
 $primary-bg-subtle: spyne-theme-stop('primary', '100') !default;
 $primary-border-subtle: spyne-theme-stop('primary', '300') !default;
@@ -110,7 +108,7 @@ $danger-text-emphasis-dark: spyne-theme-stop('danger', '300') !default;
 $danger-bg-subtle-dark: spyne-theme-stop('danger', '900') !default;
 $danger-border-subtle-dark: spyne-theme-stop('danger', '600') !default;
 
-// The body and its layers: Bootstrap 6's bg-body, bg-1, bg-2 and fg-body,
+// The body and its layers: the tokens' bg-body, bg-1, bg-2 and fg-body,
 // fg-2, fg-3, in the places Bootstrap 5 keeps its body, tertiary and secondary.
 $body-bg: $white !default;
 $body-color: $gray-900 !default;
@@ -128,7 +126,7 @@ $body-secondary-color-dark: $gray-300 !default;
 $body-tertiary-color-dark: $gray-500 !default;
 $border-color-dark: $gray-700 !default;
 
-// Links are the primary colour, and its lighter text colour in dark. Code is
+// Links are the primary color, and its lighter text color in dark. Code is
 // the second layer of text, where Bootstrap 5's is pink.
 $link-color: $primary !default;
 $link-shade-percentage: 10% !default;

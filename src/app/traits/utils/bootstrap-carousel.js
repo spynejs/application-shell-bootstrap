@@ -48,7 +48,7 @@ export const conformCarouselOptions = ({
 // The slide after the active one, or before it. Past an end it comes round,
 // where the carousel wraps; where it does not, it stays at the end
 // (Bootstrap's getNextActiveElement).
-export const neighbourIndex = ({ count, active, isNext, wrap }) => {
+export const neighborIndex = ({ count, active, isNext, wrap }) => {
   if (count === 0) {
     return -1;
   }

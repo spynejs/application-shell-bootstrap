@@ -11,7 +11,7 @@
 //   customize/maps        before Bootstrap's maps
 //   customize/utilities   before the utility classes are written
 //
-// and, after Bootstrap's own CSS, Bootstrap 6's custom properties (tokens/emit).
+// and, after Bootstrap's own CSS, the color tokens (tokens/emit).
 //
 // Nothing in node_modules/bootstrap is edited. A part of Bootstrap the project
 // does not use can be left out by commenting its line out below; the parts
@@ -19,7 +19,7 @@
 //
 // Bootstrap is written with Sass's `@import`, so it is brought in with
 // `@import`: its variables are global. No Bootstrap JavaScript is used
-// anywhere; every behaviour is a SpyneJS channel, view and trait
+// anywhere; every behavior is a SpyneJS channel, view and trait
 // (src/app/**/bootstrap*).
 @import 'bootstrap/scss/mixins/banner';
 @include bsBanner('');
@@ -86,5 +86,5 @@
 // 9. The utility classes, written from the `$utilities` map.
 @import 'bootstrap/scss/utilities/api';
 
-// 10. Bootstrap 6's custom properties, from the theme's colours.
+// 10. The color tokens, from the theme's colors.
 @import 'tokens/emit';

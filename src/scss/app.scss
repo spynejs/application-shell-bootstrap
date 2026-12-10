@@ -4,12 +4,12 @@
 @use '00-bootstrap/bootstrap';
 
 //    What SpyneJS's Shell needs of Bootstrap, and nothing of Bootstrap's own:
-//    the Shell's words for colours given Bootstrap's values, and the page's
+//    the Shell's words for colors given Bootstrap's values, and the page's
 //    frame.
 @use '00-bootstrap/spynejs/bridge';
 @use '00-bootstrap/spynejs/shell';
 
-// 2. The Shell's own parts. Their colours are the Shell's words, which
+// 2. The Shell's own parts. Their colors are the Shell's words, which
 //    00-bootstrap/spynejs/bridge gives Bootstrap's values.
 @use '03-components/ui/containers';
 

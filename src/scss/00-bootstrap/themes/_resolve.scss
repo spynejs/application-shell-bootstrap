@@ -1,5 +1,5 @@
-// What every theme does once it has said its colours: decide which scale each
-// theme colour takes, and hand Bootstrap 5 its `$primary` if a scale was asked
+// What every theme does once it has said its colors: decide which scale each
+// theme color takes, and hand Bootstrap 5 its `$primary` if a scale was asked
 // for by name.
 //
 //   a `$primary` set in customize/variables   the scale `brand`, made from it
@@ -55,7 +55,7 @@ $spyne-theme-brand: null;
   );
 }
 
-// One stop of the scale a theme colour takes, as a colour Bootstrap 5's Sass
+// One stop of the scale a theme color takes, as a color Bootstrap 5's Sass
 // can use.
 @function spyne-theme-stop($role, $stop) {
   $scale: map.get($spyne-theme-role-scales, $role);
@@ -65,7 +65,7 @@ $spyne-theme-brand: null;
     @return map.get($fixed, $stop);
   }
 
-  @return recipe.stop-colour(map.get($spyne-theme-bases, $scale), $stop);
+  @return recipe.stop-color(map.get($spyne-theme-bases, $scale), $stop);
 }
 
 // A scale asked for by name is Bootstrap's `$primary`.

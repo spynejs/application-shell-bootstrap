@@ -9,7 +9,7 @@ import {
   conformCarouselOptions,
   directionOfKey,
   directionOfOrder,
-  neighbourIndex,
+  neighborIndex,
   orderOfDirection,
   swipeDirection,
 } from 'traits/utils/bootstrap-carousel.js';
@@ -493,7 +493,7 @@ export class ChannelBootstrapCarouselTraits extends SpyneTrait {
     }
 
     const isNext = order === 'next';
-    const to = toIndex ?? neighbourIndex({ count, active, isNext, wrap });
+    const to = toIndex ?? neighborIndex({ count, active, isNext, wrap });
 
     if (to === active || to < 0) {
       return;

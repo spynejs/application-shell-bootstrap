@@ -1,16 +1,17 @@
-// Says which theme the project is built in, or changes it.
+// Says which color theme the project is built in, or changes it.
 //
-//   npm run theme                                  which theme, and the themes there are
-//   npm run theme -- bootstrap-6                   change to a theme
-//   npm run theme -- bootstrap-6 --primary violet  and give primary another scale
-//   npm run theme -- --accent pink                 keep the theme, change accent's scale
-//   npm run theme -- bootstrap-5                   the default: Bootstrap 5 as it is
+//   npm run theme                            which theme, and the themes there are
+//   npm run theme -- vivid                   change to a theme
+//   npm run theme -- vivid --primary violet  and give primary another scale
+//   npm run theme -- --accent pink           keep the theme, change accent's scale
+//   npm run theme -- classic                 the default: Bootstrap's own colors
 //
-// A theme is a file in src/scss/00-bootstrap/themes. The choice is one small
-// Sass file, src/scss/00-bootstrap/customize/_theme.scss, which this writes and
-// the build reads; nothing else changes. Build, or let `npm start` rebuild, to
-// see it. A `$primary` set in customize/_variables.scss still wins over a
-// theme's and over `--primary`.
+// There is one template and one Bootstrap. A theme changes its colors and
+// nothing else. Each is a file in src/scss/00-bootstrap/themes. The choice is
+// one small Sass file, src/scss/00-bootstrap/customize/_theme.scss, which this
+// writes and the build reads. Build, or let `npm start` rebuild, to see it. A
+// `$primary` set in customize/_variables.scss still wins over a theme's and
+// over `--primary`.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,8 +26,9 @@ const recipeFile = path.join(root, 'src/scss/00-bootstrap/tokens/_recipe.scss');
 
 const themes = fs
   .readdirSync(themesDir)
-  .map((file) => /^_(bootstrap-[\w-]+)\.scss$/.exec(file)?.[1])
-  .filter(Boolean)
+  .map((file) => /^_([\w-]+)\.scss$/.exec(file)?.[1])
+  // `_resolve.scss` is what every theme ends with, not a theme.
+  .filter((name) => name && name !== 'resolve')
   .sort();
 
 // The scales' names are read from the recipe, so this list cannot fall behind it.
@@ -106,12 +108,12 @@ if (!named) {
 if (!next.theme) fail(`name a theme: ${themes.join(', ')}`);
 
 const lines = [
-  "// The project's theme. Written by `npm run theme`; see ../tokens/README.md.",
+  "// The project's color theme. Written by `npm run theme`; see ../tokens/README.md.",
   '//',
-  '//   npm run theme                                  says which theme this is',
-  "//   npm run theme -- bootstrap-6                   Bootstrap 6's colours",
-  '//   npm run theme -- bootstrap-6 --primary violet  and violet for primary',
-  "//   npm run theme -- bootstrap-5                   Bootstrap 5's, the default",
+  '//   npm run theme                            says which theme this is',
+  '//   npm run theme -- vivid                   the brighter palette',
+  '//   npm run theme -- vivid --primary violet  and violet for primary',
+  "//   npm run theme -- classic                 Bootstrap's own colors, the default",
   next.primary ? `$theme-primary-scale: '${next.primary}';` : null,
   next.accent ? `$theme-accent-scale: '${next.accent}';` : null,
   `@import '../themes/${next.theme}';`,
