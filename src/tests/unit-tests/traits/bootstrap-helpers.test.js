@@ -24,6 +24,7 @@ import {
   swipeDirection,
 } from '/src/app/traits/utils/bootstrap-carousel.js';
 import { transitionMsFrom } from '/src/app/traits/utils/bootstrap-transition.js';
+import { BootstrapDropdownTraits } from '/src/app/traits/bootstrap/bootstrap-dropdown-traits.js';
 
 // The arithmetic and the option reading behind the Bootstrap components. None
 // of these touch a view or a channel.
@@ -367,5 +368,56 @@ describe('bootstrap transition time', () => {
       transitionMsFrom({ transitionDuration: '0s', transitionDelay: '0s' }),
     ).to.eq(0);
     expect(transitionMsFrom()).to.eq(0);
+  });
+});
+
+describe('bsDropdown$Prepare', () => {
+  const held = (html) => {
+    const el = document.createElement('div');
+
+    el.id = 'held';
+    el.innerHTML = html;
+    BootstrapDropdownTraits.bsDropdown$Prepare({ el });
+
+    return [...el.children].map((part) => part.dataset.dropdownId);
+  };
+  const toggle = '<button data-bs-toggle="dropdown"></button>';
+  const menu = '<ul class="dropdown-menu"></ul>';
+
+  it('should give a toggle and its menu the id of the element that holds them', () => {
+    expect(held(`${toggle}${menu}`)).to.deep.eq(['held', 'held']);
+  });
+
+  it('should pair a split button with the menu after its toggle', () => {
+    expect(held(`<button></button>${toggle}${menu}`)).to.deep.eq([
+      undefined,
+      'held',
+      'held',
+    ]);
+  });
+
+  it('should pair a toggle with the menu before it where none comes after', () => {
+    expect(held(`${menu}${toggle}`)).to.deep.eq(['held', 'held']);
+  });
+
+  it('should give each of two toggles in one element a dropdown of its own', () => {
+    expect(held(`${toggle}${menu}<input>${toggle}${menu}`)).to.deep.eq([
+      'held',
+      'held',
+      undefined,
+      'held-2',
+      'held-2',
+    ]);
+  });
+
+  it('should say which ids are its own', () => {
+    const el = document.createElement('div');
+
+    el.id = 'held';
+    el.innerHTML = `${toggle}${menu}<input>${toggle}${menu}`;
+    BootstrapDropdownTraits.bsDropdown$Prepare({ el });
+
+    expect(BootstrapDropdownTraits.bsDropdown$Owns(el, 'held-2')).to.eq(true);
+    expect(BootstrapDropdownTraits.bsDropdown$Owns(el, 'other')).to.eq(false);
   });
 });

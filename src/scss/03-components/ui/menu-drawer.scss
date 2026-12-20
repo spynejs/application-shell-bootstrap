@@ -14,6 +14,12 @@
   border-right: 1px solid var(--border);
   z-index: var(--z-index-10);
 
+  // A menu longer than the screen scrolls inside itself. Without this the page
+  // behind scrolled and the links below the fold could not be reached.
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 1rem;
+
   transform: translateX(-100%);
   opacity: 0;
   visibility: hidden;

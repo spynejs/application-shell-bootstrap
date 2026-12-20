@@ -22,3 +22,11 @@ main {
 // that design system is not injected here, so its one rule for an icon is
 // taken by itself. Without it an icon is as wide as what it is in.
 @include icons.icon-styles();
+
+// A card's call to action is a link, so it has Bootstrap's link color: in the
+// dark mode the lighter blue, which can be read on the card's dark background
+// (the primary color there is 3.95 to 1).
+main#app .card__meta__cta,
+main#app .card__cta {
+  color: var(--bs-link-color);
+}

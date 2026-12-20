@@ -81,6 +81,14 @@
     color: var(--nav-link, var(--text-link));
     cursor: pointer;
     transition: color 0.2s ease, background-color 0.2s ease;
+    position: relative;
+
+    // The button is drawn 2rem square; its press area is 2.5rem.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.25rem;
+    }
 
     svg {
       inline-size: 1.25rem;

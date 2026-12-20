@@ -3,7 +3,8 @@ import { BootstrapDropdownTraits } from 'traits/bootstrap/bootstrap-dropdown-tra
 
 // One dropdown: the element that holds a `data-bs-toggle="dropdown"` toggle and
 // its `.dropdown-menu`, adopted where its region rendered it. The markup is
-// Bootstrap's, unchanged.
+// Bootstrap's, unchanged. Where the element holds two toggles, each with its
+// menu, it is both dropdowns (bsDropdown$Prepare).
 //
 // It opens and closes when CHANNEL_BOOTSTRAP says, and puts its menu where
 // CHANNEL_BOOTSTRAP_PLACEMENT says. A press on its toggle is broadcast by the
@@ -28,10 +29,12 @@ export class BootstrapDropdownView extends ViewStream {
 
   addActionListeners() {
     const own = new ChannelPayloadFilter({
-      dropdownId: (dropdownId) => dropdownId === this.props.el.id,
+      dropdownId: (dropdownId) =>
+        BootstrapDropdownTraits.bsDropdown$Owns(this.props.el, dropdownId),
     });
     const ownPlace = new ChannelPayloadFilter({
-      placeId: (placeId) => placeId === this.props.el.id,
+      placeId: (placeId) =>
+        BootstrapDropdownTraits.bsDropdown$Owns(this.props.el, placeId),
     });
     // What the window reports is this dropdown's only while it is open.
     const whileOpen = new ChannelPayloadFilter({
