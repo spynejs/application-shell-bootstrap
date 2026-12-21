@@ -67,5 +67,8 @@
   },
   "author": "SpyneJS",
   "license": "MIT",
-  "homepage": "https://spynejs.com"
+  "homepage": "https://spynejs.com",
+  "overrides": {
+    "css-what": "^8.1.0"
+  }
 }
