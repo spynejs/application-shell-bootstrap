@@ -69,6 +69,14 @@
   "license": "MIT",
   "homepage": "https://spynejs.com",
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "koa": "^3.3.1",
+    "html-loader": {
+      "parse5": "^8.1.1"
+    },
+    "renderkid": {
+      "htmlparser2": "^12.0.0",
+      "css-select": "^7.0.0"
+    }
   }
 }
