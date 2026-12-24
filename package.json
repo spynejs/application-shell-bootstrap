@@ -12,8 +12,9 @@
     "lint": "eslint --config eslint.config.js",
     "lint:fix": "eslint --config eslint.config.js --fix",
     "format": "prettier --write 'src/**/*.{js,css,scss,html}'",
-    "test": "npm run test:grammar && web-test-runner --config web-test-runner.config.js",
+    "test": "npm run test:grammar && npm run test:conformance && web-test-runner --config web-test-runner.config.js",
     "test:grammar": "node scripts/check-grammar.mjs",
+    "test:conformance": "spynejs-grammar check",
     "theme": "node scripts/theme.mjs"
   },
   "dependencies": {
@@ -26,7 +27,7 @@
     "@esm-bundle/chai": "^4.3.4-fix.0",
     "@spynejs/cms": "^0.4.11",
     "@spynejs/cms-adapter": "^0.1.6",
-    "@spynejs/grammar": "^0.4.0",
+    "@spynejs/grammar": "^0.5.0",
     "@web/dev-server": "^0.4.6",
     "@web/dev-server-esbuild": "^1.0.3",
     "@web/test-runner": "^1.0.0",
